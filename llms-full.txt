@@ -1,7 +1,7 @@
 # SharpBid Estimating — full page text
 
 Plain-text content of the SharpBid trade and pricing pages, for machine
-reading. Canonical HTML lives at https://sharpbid.ca. Generated 2026-11-05.
+reading. Canonical HTML lives at https://sharpbid.ca. Generated 2026-12-10.
 
 Contact: info@sharpbid.ca · (604) 245-4344 · https://sharpbid.ca
 
@@ -2159,6 +2159,331 @@ Framing takeoffs in Ontario
 …and anywhere else in Canada — everything is digital.
 
 ========================================================================
+SOURCE: https://sharpbid.ca/division-9-interiors-takeoffs
+TITLE: Division 9 Interiors Takeoffs | SharpBid
+========================================================================
+
+DIV 09 · INTERIORS PACKAGE
+
+# Division 9 interiors takeoffs, in one workbook
+
+Framing, board, insulation and ceilings are one package on site and should be one takeoff on paper. SharpBid measures the whole interiors scope against the same wall types and the same room list, so nothing is counted twice and nothing falls between trades. Single trades from $450; full packages quoted per set, fixed, in 4 business hours.
+
+Single trade from $450Full package quoted per setFixed quote in 4 business hoursOn time or 50% off ✓
+
+Send drawings — quote in 4 hrs
+Takeoff pricing
+Sample takeoff (.xlsx)
+
+SCOPEWhat the package covers
+
+## Every assembly, layer by layer
+
+FRAMING
+
+### Steel stud and track
+
+Studs and track by wall type, size, gauge, spacing and verified height, deflection and slotted head track, jamb and king studs at openings, bridging, clips, anchors and screws, partial-height walls and bulkheads.
+
+BOARD
+
+### Gypsum board and finishing
+
+Regular, moisture-resistant, abuse-resistant, Type X and tile backer, each face and each layer, plus furring, chases and soffits. Tape, compound, beads, trims, control joints and acoustic sealant to the specified finish level.
+
+INSULATION
+
+### Batt and acoustic insulation
+
+By assembly and height, with the opening deduction method shown, so a wall type with no batt isn't quietly given one.
+
+RATED WALLS
+
+### Head-of-wall joints and Type X
+
+Rated head-of-wall joint systems by joint length and side, on their own tab, because they're the line most often missed and the first one an inspector looks at.
+
+CEILINGS
+
+### ACT and gypsum board ceilings
+
+Tile and grid by room, wall angle, hangers, seismic and border conditions, plus GWB ceilings, soffits and bulkheads with their framing or suspension. Overlaps between ceiling types are flagged, not double counted.
+
+BACKING
+
+### Plywood, backing and enclosures
+
+Backing for accessories, lockers, millwork and equipment, and column enclosures, each on its own tab so they can be priced or carried separately.
+
+TRAPSWhat changes the order
+
+## Where interiors takeoffs go short
+
+Most short interiors orders come from the same few places: rated walls that run to the underside of deck while the room schedule gives ceiling height, double-layer Type X counted as one layer, walls with batt in one assembly and none in the next, and head-of-wall joints, furring and backing that only appear in the details.
+
+We read the partition legend, sections and spec before measuring, and the quote names the ones your set has. Anything we can't confirm from the documents, such as a deck height that needs the structural drawings, goes into the RFI register with the basis used.
+
+DELIVERABLEWhat comes back
+
+## Built to price and to order
+
+An Excel workbook by building, floor, room and assembly, with net, waste and order quantities in separate columns and the drawing, detail and spec reference on every line. Colour-coded marked-up PDFs. An RFI and discrepancy register. A list of what's included, what's an option and what's excluded, so excluded work isn't priced just because it's drawn.
+
+If you have your own scope sheet, send it with the drawings and the workbook follows it item for item.
+
+FAQDivision 9 questions
+
+## Division 9 takeoff FAQs
+
+**Q: How much does a Division 9 takeoff cost?**
+
+Single trades such as drywall and steel stud or acoustic ceilings start at $450. A combined interiors package is quoted per set as one fixed price, based on the number of buildings, floors and wall types. The quote comes back within 4 business hours of the drawings.
+
+**Q: How long does it take?**
+
+Single-trade sets are usually next business day. Full interiors packages on a commercial or industrial set usually take 3 to 5 business days. The date is on the quote, and if we miss it you pay half.
+
+**Q: Can you add painting, flooring and other finishes?**
+
+Yes. Painting, resilient flooring, tile and wall protection can go into the same workbook as add-ons, so the whole Division 9 scope shares one room list.
+
+**Q: Do you include firestopping?**
+
+Rated head-of-wall joint systems are included when they're detailed on the architectural set. Service-penetration firestopping needs the mechanical and electrical drawings, which we don't take off, so it's listed as excluded.
+
+**Q: Do you price the work?**
+
+No. We sell quantities. You price them with your own suppliers and crews, which keeps your number yours.
+
+QUOTEStart here
+
+## Fixed takeoff quote in 4 business hours
+
+Three fields. Send the drawings link, or email the set to info@sharpbid.ca. A fixed price and a guaranteed delivery date come back within 4 business hours. No meetings, no sales pitch, no spam.
+
+- ✉ info@sharpbid.ca
+
+- ☎ (604) 245-4344
+
+NEXTRelated
+
+### Related
+
+Drywall & steel stud takeoffs
+Acoustic ceiling (ACT) takeoffs
+Material-only takeoffs
+Drywall takeoff checklist
+
+========================================================================
+SOURCE: https://sharpbid.ca/landscape-site-takeoffs
+TITLE: Landscape & Site Works Takeoffs | SharpBid
+========================================================================
+
+DIV 32 · LANDSCAPE & SITE WORKS
+
+# Landscape and site works takeoffs
+
+Landscape tenders close fast and the pricing form is long. SharpBid measures the landscape set and the addenda and hands back a quantity for every line on your form, with marked-up plans to show where each one came from. We count; you price. From $500, fixed quote in 4 business hours, on time or 50% off.
+
+From $500Mapped to your pricing formFixed quote in 4 business hoursOn time or 50% off ✓
+
+Send drawings — quote in 4 hrs
+Takeoff pricing
+Sample takeoff (.xlsx)
+
+SCOPEWhat we measure
+
+## Every line on the pricing form
+
+HARDSCAPE
+
+### Concrete, pavers and edging
+
+Concrete walks and play surfaces by thickness, unit pavers by type and colour, curbs, edging and saw cuts in linear metres or feet.
+
+FENCING
+
+### Fences, gates and site furnishings
+
+Fence by type and height, gates by size, plus benches, bike racks, hoops and other furnishings as counts.
+
+SOILS
+
+### Topsoil, growing medium and surfacing
+
+Volumes by depth and area for topsoil, growing medium, engineered wood fibre and aggregates, with the depth used shown on each line.
+
+SOFTSCAPE
+
+### Seeding, sod, trees and plants
+
+Hydroseed and sod areas, and trees, shrubs and perennials by species and size from the plant schedule, checked against the plan count.
+
+IRRIGATION
+
+### Irrigation counts
+
+Heads, valves and controllers as shown, plus main and lateral lengths where the irrigation plan is drawn.
+
+ADDENDA
+
+### Addenda applied, not stacked
+
+Deleted items are taken out, added areas are measured, and each change is referenced to the addendum that made it.
+
+TRAPSWhat changes the number
+
+## Where landscape sets go wrong
+
+Landscape sheets are often printed at a scale that doesn't match the title block, so we check every sheet against a known dimension before measuring. Addenda change areas through sketches rather than revised sheets. Soil depths get typed wrong. We flag each of these in the workbook and tell you about them in the quote, before you price.
+
+FAQLandscape takeoff questions
+
+## Landscape takeoff FAQs
+
+**Q: How much does a landscape takeoff cost?**
+
+From $500 for a typical school, childcare or small commercial landscape set. Larger sites are quoted per set. The fixed quote comes back within 4 business hours of the drawings.
+
+**Q: How fast can you turn it around?**
+
+Often the same day when the close is tight. The delivery time is on the quote, and if we miss it you pay half.
+
+**Q: Can you follow our pricing form?**
+
+Yes. Send the tender pricing form with the drawings and the workbook gives a quantity for every line, in the form's order and units.
+
+**Q: Do you include civil work?**
+
+Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately.
+
+**Q: Do you price the work?**
+
+No. We provide quantities only. You price them with your own suppliers and crews.
+
+QUOTEStart here
+
+## Fixed takeoff quote in 4 business hours
+
+Three fields. Send the drawings link, or email the set to info@sharpbid.ca. A fixed price and a guaranteed delivery date come back within 4 business hours. No meetings, no sales pitch, no spam.
+
+- ✉ info@sharpbid.ca
+
+- ☎ (604) 245-4344
+
+NEXTRelated
+
+### Related
+
+Concrete & formwork takeoffs
+Material-only takeoffs
+Takeoff pricing
+
+========================================================================
+SOURCE: https://sharpbid.ca/material-takeoffs
+TITLE: Material-Only Takeoffs for GCs & Suppliers | SharpBid
+========================================================================
+
+MATERIAL LISTS · GCS, SUBS & SUPPLIERS
+
+# Material-only takeoffs from your drawings
+
+You have the drawings, the spec and the addenda. You need to know exactly what to order or what to price, broken out the way you work. SharpBid measures the set and sends back an Excel material list with net, waste and order quantities, a reference on every line and a register of everything the documents don't settle. We count; you price. From $450, fixed quote in 4 business hours.
+
+From $450Net · waste · order qtyFixed quote in 4 business hoursOn time or 50% off ✓
+
+Send drawings — quote in 4 hrs
+Takeoff pricing
+Sample takeoff (.xlsx)
+
+WHOWho asks for these
+
+## Three kinds of buyer, one kind of list
+
+GENERAL CONTRACTORS
+
+### Self-performing GCs and small builders
+
+You're carrying a scope yourself, or checking a sub's number before you carry it. You want quantities by building, floor and room so you can price with your own rates or compare bids line by line.
+
+SUBCONTRACTORS
+
+### Trade subs who price in-house
+
+Your estimator is full this week. We hand back the quantities in your units and your layout, so the pricing stays in your template and your margin stays your call.
+
+SUPPLIERS
+
+### Building supply dealers and lumber yards
+
+Your customers send drawings and ask for a package price. We turn the set into a material list by floor and product, so your counter can price it the same day instead of next week.
+
+DELIVERABLEWhat comes back
+
+## An order list you can defend
+
+Every line carries the material description, size, thickness, gauge, rating and any specified product, the drawing number, detail and spec section it came from, and three quantity columns: net as measured, the waste allowance on its own line, and the order quantity rounded to how the product is sold.
+
+Anything the documents don't settle, such as a missing height, a detail that contradicts the schedule or a wall type with no assembly, goes into an RFI and discrepancy register instead of being quietly assumed. Excluded work is listed as excluded, so nobody orders it because it happened to be drawn.
+
+You also get colour-coded marked-up PDFs, measured in On-Screen Takeoff and Bluebeam Revu, so every number can be traced back to the sheet it came from.
+
+WHYWhy the order quantity matters
+
+## A short order costs more than the takeoff
+
+On a remote or fly-in site, a missed pallet of board or a short count of track isn't a trip to the yard. It's a second freight run, a crew waiting and a change order nobody wants to sign. The usual culprits are walls counted to ceiling height when the assembly runs to deck, rated walls priced as single layer, and furring, backing and head-of-wall joints that live in the details rather than on the plan.
+
+We read the sections and details before we measure, and we tell you in the quote which of those traps your set has.
+
+FAQMaterial takeoff questions
+
+## Material takeoff FAQs
+
+**Q: Do you price the work?**
+
+No. SharpBid sells quantities, not trade pricing. Each trade owns its own costs, and an outside pricer either pads the number and loses the bid or prices thin and leaves you the risk. You price the list with your own suppliers and crews.
+
+**Q: How much does a material-only takeoff cost?**
+
+Single-trade lists start at $450. Multi-trade packages, such as a full Division 9 interiors scope, are quoted per set as one fixed price. The quote comes back within 4 business hours of receiving the drawings.
+
+**Q: Can you follow our scope sheet or template?**
+
+Yes. Send your scope sheet, item list or estimating template with the drawings and the workbook follows it, item for item. Otherwise you get our standard layout by building, floor, room and assembly.
+
+**Q: Do you include waste?**
+
+Yes, as its own column, never buried in the measured quantity. The allowance used is stated on each line so you can change it.
+
+**Q: What if the drawings are incomplete?**
+
+We say so up front. Missing structural, an architectural set without sections or a design-development set all change what can be confirmed. Unconfirmed items are flagged in the register with the basis used, and one update when the missing sheets arrive can be included in the quote.
+
+**Q: Do you work outside BC?**
+
+Yes. Everything is digital. We work for clients across Canada, including Alberta, Saskatchewan, Manitoba and Ontario.
+
+QUOTEStart here
+
+## Fixed takeoff quote in 4 business hours
+
+Three fields. Send the drawings link, or email the set to info@sharpbid.ca. A fixed price and a guaranteed delivery date come back within 4 business hours. No meetings, no sales pitch, no spam.
+
+- ✉ info@sharpbid.ca
+
+- ☎ (604) 245-4344
+
+NEXTRelated
+
+### Related
+
+Division 9 interiors takeoffs
+Takeoff services in Saskatchewan & Manitoba
+Framing takeoffs
+Takeoff pricing
+
+========================================================================
 SOURCE: https://sharpbid.ca/pricing
 TITLE: Construction Takeoff Pricing — From $450 | SharpBid
 ========================================================================
@@ -2964,6 +3289,118 @@ Takeoff services in BC
 Takeoff services in Alberta
 
 …and anywhere else in Canada — everything is digital.
+
+========================================================================
+SOURCE: https://sharpbid.ca/takeoff-services-prairies
+TITLE: Takeoff Services in Saskatchewan & Manitoba | SharpBid
+========================================================================
+
+SK & MB · CITIES AND REMOTE SITES
+
+# Construction takeoff services in Saskatchewan and Manitoba
+
+SharpBid measures quantities for contractors in Saskatchewan and Manitoba from Vancouver, all digital, all delivered to your bid deadline. A lot of Prairie work is a long way from the yard, so we build the takeoff around one thing: an order quantity you can put on the truck once. From $450, fixed quote in 4 business hours, on time or 50% off.
+
+From $450Remote and industrial sitesFixed quote in 4 business hoursOn time or 50% off ✓
+
+Send drawings — quote in 4 hrs
+Takeoff pricing
+Sample takeoff (.xlsx)
+
+CONTEXTPrairie work
+
+## Building types we see on the Prairies
+
+CITIES
+
+### Regina, Saskatoon and Winnipeg
+
+Commercial, institutional and multifamily work in the cities, measured the same way as anywhere else in Canada, with rated assemblies recorded against each wall type.
+
+INDUSTRIAL
+
+### Mine sites, plants and maintenance buildings
+
+Maintenance shops, warehouses, labs and water treatment buildings bring tall walls to deck, heavy rated assemblies, abuse-resistant board and long backing schedules.
+
+REMOTE
+
+### Camps and northern sites
+
+When material travels hundreds of kilometres from the laydown, the order quantity matters more than the bid number. Net, waste and order quantities are kept in separate columns so the waste call is yours.
+
+CODE
+
+### National Building Code with provincial amendments
+
+Saskatchewan and Manitoba both build to the National Building Code with provincial amendments. For a takeoff, that means fire-rated separations recorded per assembly, not averaged into a square-foot number. Code review is a designer's job, not a takeoff.
+
+WORKFLOWHow it works from Vancouver
+
+## Drawings link in. Workbook comes back.
+
+Send a drawings link or email the set, with the spec and any tender clarifications. A fixed price and a guaranteed delivery date come back within 4 business hours. Pacific time is one hour behind Saskatchewan and two behind Manitoba, so a set sent at the end of your day is still being worked on here.
+
+Every workbook comes with marked-up PDFs, drawing and spec references on every line, and an RFI register for anything the documents don't settle, like a deck height that needs the structural set.
+
+TRADESWhat we take off
+
+## Trades we take off for Prairie contractors
+
+- Division 9 interiors packagesFraming, board, insulation and ceilings in one workbook, with head-of-wall joints and backing on their own tabs.
+
+- Drywall & steel stud takeoffsWall types by gauge and verified height, Type X layers counted per face.
+
+- Acoustic ceiling (ACT) takeoffsTile, grid, hangers and seismic by room.
+
+- Roofing & envelope takeoffsEach layer against a named assembly, not one wall area.
+
+- Concrete & formwork takeoffsFoundations, slabs and site concrete from $500.
+
+- Material-only takeoffsOrder lists for GCs and suppliers, with net, waste and order quantities.
+
+FAQSaskatchewan and Manitoba questions
+
+## Prairie takeoff FAQs
+
+**Q: Is there an out-of-province surcharge?**
+
+No. There's no travel, so there's nothing to charge for. The same pricing applies in Saskatchewan and Manitoba as anywhere else in Canada, starting at $450. Full schedule on the takeoff pricing page.
+
+**Q: Can you work on remote or fly-in projects?**
+
+Yes. All the work is done from the drawings, specifications and tender clarifications, so the site location doesn't matter to the takeoff. It matters to the order, which is why waste and order quantities are shown separately.
+
+**Q: Do you use the tender clarifications and addenda?**
+
+Yes. Send every clarification log and addendum with the set. Changes they make are applied and referenced in the workbook, and bid-period addenda are included in the price.
+
+**Q: Are quantities metric or imperial?**
+
+Whichever you bid in. Industrial and institutional sets are usually metric. Tell us which you price with and the workbook comes back in those units.
+
+**Q: How do I send drawings?**
+
+Email them to info@sharpbid.ca, or send a Dropbox, Google Drive, WeTransfer or plan room link. Client drawings are never shared.
+
+QUOTEStart here
+
+## Fixed takeoff quote in 4 business hours
+
+Three fields. Send the drawings link, or email the set to info@sharpbid.ca. A fixed price and a guaranteed delivery date come back within 4 business hours. No meetings, no sales pitch, no spam.
+
+- ✉ info@sharpbid.ca
+
+- ☎ (604) 245-4344
+
+NEXTRelated
+
+### Related
+
+Takeoff services in Alberta
+Takeoff services in BC
+Takeoff services in Ontario
+Material-only takeoffs
 
 ========================================================================
 SOURCE: https://sharpbid.ca/about

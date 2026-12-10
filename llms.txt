@@ -25,6 +25,9 @@ No juniors, nothing farmed out. CCDC-fluent.
 - Misc metals takeoffs (Div 05) — https://sharpbid.ca/misc-metals-takeoffs
 - Concrete & formwork takeoffs, foundations through high-rise cast-in-place — https://sharpbid.ca/concrete-formwork-takeoffs
 - Wood-frame framing takeoffs, in two tiers — https://sharpbid.ca/framing-takeoffs
+- Division 9 interiors packages: steel stud framing, gypsum board, insulation, ACT and GWB ceilings, rated head-of-wall joints, backing — https://sharpbid.ca/division-9-interiors-takeoffs
+- Landscape and site works takeoffs, mapped to the tender pricing form (from $500) — https://sharpbid.ca/landscape-site-takeoffs
+- Material-only takeoffs for GCs, subs and building supply dealers: net, waste and order quantities with references on every line — https://sharpbid.ca/material-takeoffs
 
 Coverage spans most CSI MasterFormat divisions.
 
@@ -92,6 +95,8 @@ Takeoffs are delivered in the units the client bids in — metric or imperial.
 - Glazing — Div 08 curtain wall, storefront, windows: $900
 - Bid leveling / scope-gap analysis: $600
 - Framing — full lumber breakdown: $1,500 (quoted per project)
+- Landscape & site works: $500
+- Division 9 interiors package (framing, board, insulation, ceilings): quoted per set
 - Change-order & claim quantity checks: $150/hr, 3-hour minimum
 - Minimum engagement: $450
 - Retainers: from $1,500/month
@@ -118,6 +123,10 @@ Deliverables open anywhere — no special software needed at the client's end.
 - Roofing & building envelope takeoffs — https://sharpbid.ca/roofing-envelope-takeoffs
 - Misc metals takeoffs — https://sharpbid.ca/misc-metals-takeoffs
 - Concrete & formwork takeoffs — https://sharpbid.ca/concrete-formwork-takeoffs
+- Division 9 interiors takeoffs — https://sharpbid.ca/division-9-interiors-takeoffs
+- Landscape & site works takeoffs — https://sharpbid.ca/landscape-site-takeoffs
+- Material-only takeoffs — https://sharpbid.ca/material-takeoffs
+- Takeoff services in Saskatchewan & Manitoba — https://sharpbid.ca/takeoff-services-prairies
 - Framing takeoffs — https://sharpbid.ca/framing-takeoffs
 
 Regions:
