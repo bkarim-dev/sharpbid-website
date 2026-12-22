@@ -13,6 +13,7 @@
     "serve": "npx serve build",
     "verify": "npm run build && npm run check",
     "faq": "node tools/sync-faq.js",
-    "formcheck": "node tools/form-check.js"
+    "formcheck": "node tools/form-check.js",
+    "uploadcheck": "node tools/upload-check.js"
   }
 }

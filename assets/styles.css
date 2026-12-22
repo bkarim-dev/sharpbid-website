@@ -1022,3 +1022,15 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 @media (max-width: 680px) {
   .guidegrid { grid-template-columns: 1fr; }
 }
+
+/* five links and a button need more room than a tablet held upright has */
+@media (min-width: 681px) and (max-width: 900px) {
+  .menu-btn { display: block; }
+  .nav-links {
+    position: absolute; top: 66px; left: 0; right: 0; display: none;
+    flex-direction: column; align-items: flex-start; gap: 16px; padding: 18px 24px 22px;
+    background: var(--sheet); border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links .btn { width: 100%; justify-content: center; }
+}

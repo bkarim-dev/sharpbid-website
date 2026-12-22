@@ -1,7 +1,7 @@
 # SharpBid Estimating — full page text
 
 Plain-text content of the SharpBid trade and pricing pages, for machine
-reading. Canonical HTML lives at https://sharpbid.ca. Generated 2026-12-10.
+reading. Canonical HTML lives at https://sharpbid.ca. Generated 2026-12-22.
 
 Contact: info@sharpbid.ca · (604) 245-4344 · https://sharpbid.ca
 
@@ -2638,7 +2638,7 @@ per month
 
 Start with Partner
 
-Overflow beyond included takeoffs: $120/hr · month-to-month, cancel anytime · unused takeoffs roll one month.
+Overflow beyond included takeoffs: $120/hr · month-to-month, cancel anytime · unused takeoffs roll one month. See how a plan month works.
 
 SHEET 05Cost questions
 
@@ -2703,6 +2703,99 @@ Roofing & envelope
 Misc metals
 Concrete & formwork
 Framing
+
+========================================================================
+SOURCE: https://sharpbid.ca/monthly-plans
+TITLE: Monthly Takeoff Plans for Subcontractors | SharpBid
+========================================================================
+
+# More bids out. Nobody added to payroll.
+
+SharpBid is an on-call estimating desk for Canadian subcontractors. Book a set number of takeoffs each month. We send back the quantities, you price the work.
+
+Starter$1,500 a month
+Growth$2,500 a month
+Partner$3,500 a month
+
+## Starter: 2 takeoffs a month
+
+- Ahead of one-off jobs in the queue
+- 1 hour of bid-strategy time
+- Addenda handled through the bid period
+
+## Growth: 4 takeoffs a month
+
+- Priority turnaround
+- Bid leveling included
+- 2 hours of bid-strategy time
+
+## Partner: 6 takeoffs a month
+
+- First in the queue on everything
+- Quantity checks on your own numbers
+- Value-engineering comparisons
+
+## An example month
+
+We countYou priceBid closes
+
+Week 1Week 2Week 3Week 4
+
+- School additionFlooring, extra
+
+- Office fit-outDrywall and ceilings, extra
+
+- Care homePainting, extra
+
+- Retail blockRoofing, extra
+
+- ClinicFlooring, extra
+
+- Fire hallConcrete, extra
+
+Six tenders priced in a month. All six are inside the plan.
+
+## On call, not on payroll.
+
+CappedEach plan includes a set number of takeoffs. Anything past that is $120 an hour, agreed before we start it.
+
+DatedEvery takeoff gets a delivery date in writing. On time or 50% off, the same as a single job.
+
+Carried overA takeoff you don’t use rolls into the next month.
+
+Month to monthCancel any time. When bids go quiet, you stop paying.
+
+On demandWe are not on your payroll or in your site meetings. You book the work when a tender is worth chasing.
+
+## One desk for nine trades.
+
+Flooring, drywall, ceilings, painting, glazing, roofing and envelope, misc metals, concrete and framing.
+
+Growth adds bid leveling. Partner adds quantity checks on your own numbers.
+
+Finish plan, sheet A-501. Sample on a fictitious project.
+
+## Start with one paid takeoff.
+
+- Send one live tenderA real bid you are pricing now. It is quoted like any single job, from $450.
+
+- Check us against your own countEvery quantity is marked on the drawings, so you can test any line in minutes.
+
+- Move to a plan if it earned itStart the month after, at the size that fits your tender calendar.
+
+50% deposit before work starts, balance on delivery. Same terms for single jobs and plans.
+
+## How many tenders do you price in a month?
+
+1 or 2
+3 or 4
+5 or more
+
+Pick a number and we will match a plan to it. Then send one tender and see if we hold up.
+
+## Get a price for the first job
+
+A price and delivery date in 4 business hours.
 
 ========================================================================
 SOURCE: https://sharpbid.ca/bid-leveling

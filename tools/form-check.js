@@ -24,7 +24,9 @@ const PAGES = fs.readdirSync(ROOT)
   .map((p) => {
     const tag = (p.html.match(/<section id="quote"[^>]*>/) || [""])[0];
     const want = (tag.match(/data-trade="([^"]*)"/) || [, ""])[1];
-    return { url: p.file === "index.html" ? "/" : "/" + p.file.replace(/\.html$/, ""), trade: decode(want) };
+    /* pages with the upload box show errors in place and have no hero button
+       (the box itself is covered by upload-check.js) */
+    return { url: p.file === "index.html" ? "/" : "/" + p.file.replace(/\.html$/, ""), trade: decode(want), upload: p.html.includes("data-upload") };
   });
 
 function serve() {
@@ -68,7 +70,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
   const BASE = GIVEN || "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
 
-  for (const { url, trade } of PAGES) {
+  for (const { url, trade, upload } of PAGES) {
     const row = { url, preselect: "", links: "", scroll: "", submit: "", fail: "", mobile: "", nojs: "" };
     const ctx = await newContext(browser);
     const page = await ctx.newPage();
@@ -96,7 +98,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
     if (sel !== trade) fail(url, "trade preselect is '" + sel + "', expected '" + trade + "'");
 
     /* primary CTA scrolls on-page, no page load */
-    if (url !== "/") {
+    if (!upload) {
       const cta = page.locator("main a.btn-ink[href='#quote']").first();
       await cta.click();
       await page.waitForTimeout(1200);
@@ -127,6 +129,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
       btn: document.querySelector("#quote-form button[type=submit]").disabled,
       visible: getComputedStyle(document.getElementById("quote-form")).display !== "none",
     }));
+    if (upload && (await page.isVisible("#send-error"))) alerted = await page.innerText("#send-error");
     const failLeads = await leads(page);
     row.fail = alerted && !afterFail.btn && afterFail.visible && !failLeads.length ? "ok" : "NO";
     if (row.fail !== "ok") fail(url, "Formspree error path: alert=" + !!alerted + " btnDisabled=" + afterFail.btn + " leads=" + failLeads.length);
@@ -136,6 +139,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
     ctx.posts.length = 0;
     await page.click("#moreToggle");
     await page.fill("#q-name", "Form Check");
+    if (upload) await page.click("#linkToggle");
     await page.fill("#q-drawings", "https://example.com/drawings");
     await page.click("#quote-form button[type=submit]");
     await page.waitForTimeout(600);
@@ -165,7 +169,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       bar: (document.querySelector(".sticky-bar .sb-quote") || {}).getAttribute ? document.querySelector(".sticky-bar .sb-quote").getAttribute("href") : null,
     }));
-    if (url !== "/") {
+    if (!upload) {
       /* tapping the hero button lands on the form fields, not the heading above them */
       await m.locator("main a.btn-ink[href='#quote']").first().tap();
       await m.waitForTimeout(1200);
