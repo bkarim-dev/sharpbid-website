@@ -195,7 +195,8 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
 .btn-ink:hover { box-shadow: 3px 3px 0 var(--hilite); }
 .btn-block { width: 100%; justify-content: center; }
 
-.menu-btn { display: none; background: none; border: 1.5px solid var(--ink); padding: 8px 12px; font-family: var(--font-mono); font-size: 13px; }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--ink); padding: 8px 12px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; }
+.nav .nav-cta { display: none; } /* the homepage shows it on phones, beside the menu button */
 
 /* ---------- hero ---------- */
 .hero { padding: 84px 0 76px; overflow: hidden; }

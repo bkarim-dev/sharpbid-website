@@ -10,8 +10,16 @@
   <meta property="og:title" content="SharpBid Estimating: Construction Takeoff Services in Canada" />
   <meta property="og:description" content="Senior quantity takeoffs for specialty subcontractors across Canada. Fixed quote in 4 business hours, from $450, on time or 50% off." />
   <meta property="og:url" content="https://sharpbid.ca/" />
-  <!-- #head-common -->
-  <script>document.documentElement.className += " js";</script>
+  <!-- #head-home -->
+  <!-- the homepage's own version of head-common: fonts come from this site, and the 3D is only switched on where it will run well -->
+  <script>
+  (function (d) {
+    var gl = null, net = navigator.connection || {}, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { gl = document.createElement("canvas").getContext("webgl2"); } catch (e) {}
+    var live = gl && !calm && !net.saveData && !(navigator.deviceMemory && navigator.deviceMemory <= 2) && window.innerHeight >= 500;
+    d.className = live ? "js live" : "js";
+  })(document.documentElement);
+  </script>
   <meta name="robots" content="index, follow" />
   <meta property="og:site_name" content="SharpBid Estimating" />
   <meta property="og:image" content="https://sharpbid.ca/assets/og-sharpbid.png" />
@@ -24,17 +32,17 @@
   <link rel="apple-touch-icon" href="/logo192.png?v=4" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CHM6RB8YY1"></script>
   <script>
+    window['ga-disable-G-CHM6RB8YY1'] = !/(^|\.)sharpbid\.ca$/.test(location.hostname); /* previews and tests are not visits */
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-CHM6RB8YY1');
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/styles.css" />
-<!-- /#head-common -->
   <link rel="stylesheet" href="/assets/v5.css" />
+  <link rel="stylesheet" href="/assets/home/home.css" />
+<!-- /#head-home -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -130,7 +138,7 @@
         "name": "How fast is turnaround?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A fixed price and a delivery date come back within 4 business hours of you sending drawings. The delivery date depends on the set, and it is written into the quote. Same-day rush is +50%."
+          "text": "A fixed price and a delivery date come back within 4 business hours of you sending drawings. Single-trade takeoffs are next business day as standard. Larger sets get a firm delivery date with the quote. Same-day rush is +50%."
         }
       },
       {
@@ -143,10 +151,18 @@
       },
       {
         "@type": "Question",
+        "name": "What about revisions and addenda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One revision round is included with every takeoff, and so are addenda issued during the bid period. They are part of the service, not an extra."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Do you price the work too?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not by default. You know your unit rates, crews and suppliers better than anyone. If you want them, price placeholders are +15% and a quote template is +$150."
+          "text": "Not by default. You know your unit rates, crews and suppliers better than anyone. If you want them, price placeholders are +15%, and a quote template that gets your number to the GC in a clean format is +$150."
         }
       },
       {
@@ -159,23 +175,56 @@
       },
       {
         "@type": "Question",
+        "name": "Do you work outside Metro Vancouver?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Everything is digital, so we work for subcontractors across Canada, including British Columbia, Alberta, Ontario, and Saskatchewan and Manitoba."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are quantities metric or imperial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Whichever you bid in. Commercial and institutional sets in Canada are commonly metric, and residential work is often imperial. Tell us which you price with, or ask for both columns."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "What software do you use?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "On-Screen Takeoff and Bluebeam Revu for measurement, and Excel for the workbook. You need no special software to open any of it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the sample takeoff from a real project?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The format is exactly what clients receive. The project is fictitious. Client drawings and numbers are never shared, and yours will be treated the same way."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why the $450 minimum?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Below that, a senior review can’t add enough to be worth your money. SharpBid is for the bids where getting the quantities right changes whether you win, and what you make."
         }
       }
     ]
   }
   </script>
 </head>
-<body class="v5">
+<body class="v5 combo">
 
 <!-- #nav -->
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
     <a class="logo" href="/">SHARP<em>BID</em></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">MENU</button>
+    <a class="btn btn-hi nav-cta" href="/#quote">Get a quote</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="/#trades">Trades</a></li>
       <li><a href="/pricing">Pricing</a></li>
@@ -188,16 +237,63 @@
 </nav>
 <!-- /#nav -->
 
-<main>
-<div class="wrap opening">
-  <header class="opening-head">
-    <h1>You price the work. <br />We count it.</h1>
-    <p>Construction takeoffs for subcontractors across Canada. Send your drawings and get back a marked-up set and an Excel workbook, ready for your unit rates.</p>
+<main id="top">
+<div class="stage" id="stage"><div class="pin" id="pin">
+  <canvas id="model" role="img" aria-label="A model of a building standing on its own foundation drawing. Drag to turn it."></canvas>
+  <div class="what" id="what" aria-hidden="true" hidden><span></span><b></b></div>
+
+  <header class="act hero" id="hero">
+    <div class="say">
+      <h1>You price the work. <br />We count it.</h1>
+      <p>Construction takeoffs for subcontractors across Canada. A fixed price in 4 business hours, from $450.</p>
+      <a class="cta" href="#quote">Send your drawings</a>
+    </div>
+    <img class="shot" src="/assets/home/still/whole.webp" srcset="/assets/home/still/whole-m.webp 1100w, /assets/home/still/whole.webp 1600w" sizes="(min-width: 900px) 62vw, 92vw" width="1600" height="960" loading="lazy" alt="A model of a six-storey building standing on its foundation drawing" />
+    <ul class="pick-line" id="pick-line">
+      <li>Pick your trade</li>
+      <li><button type="button" data-t="concrete">Concrete</button></li>
+      <li><button type="button" data-t="framing">Steel studs</button></li>
+      <li><button type="button" data-t="drywall">Drywall</button></li>
+      <li><button type="button" data-t="ceilings">Ceilings</button></li>
+      <li><button type="button" data-t="flooring">Flooring</button></li>
+      <li><button type="button" data-t="glazing">Glazing</button></li>
+      <li><button type="button" data-t="envelope">Envelope</button></li>
+      <li><button type="button" data-t="metals">Misc metals</button></li>
+      <li><button type="button" data-t="painting">Painting</button></li>
+    </ul>
   </header>
 
-  <div class="sheet" id="sheet">
+  <button class="cutter" id="cutter" type="button" role="slider" aria-label="Section line. Moves through the building and cuts it open" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Closed" hidden><b aria-hidden="true">A</b><span aria-hidden="true">Drag to cut</span></button>
+  <ul class="tags" id="tags" aria-hidden="true"></ul>
+
+  <section class="act count" id="count" aria-labelledby="count-h">
+    <div class="panel">
+      <h2 id="count-h">Every piece, counted.</h2>
+      <p class="sum"><span><b id="sum"><!-- model:sum -->21,809<!-- /model:sum --></b> pieces</span> <span>at</span> <span class="storeys" role="group" aria-label="Height of the building"><button type="button" id="less" aria-label="Take a storey off"></button><b id="storeys">6</b><button type="button" id="more" aria-label="Add a storey"></button></span> <span>storeys</span></p>
+      <ul class="lines" id="lines">
+<!-- model:lines -->
+        <li data-t="concrete"><button type="button" aria-pressed="false"><span>Concrete</span><span class="q">3,116 m³</span></button><dl><dt>Suspended slabs and balconies</dt><dd>2,770 m³</dd><dt>Columns above grade</dt><dd>184 EA</dd><dt>Core walls</dt><dd>205 m³</dd></dl></li>
+        <li data-t="framing"><button type="button" aria-pressed="false"><span>Steel studs</span><span class="q">42,950 LF</span></button><dl><dt>Studs, 24 in o.c.</dt><dd>4,598 EA</dd><dt>Track, top and bottom</dt><dd>14,460 LF</dd></dl></li>
+        <li data-t="drywall"><button type="button" aria-pressed="false"><span>Drywall</span><span class="q">226,930 SF</span></button><dl><dt>Walls, first layer</dt><dd>147,370 SF</dd><dt>Second layer, rated walls</dt><dd>56,480 SF</dd><dt>Dropped ceilings</dt><dd>23,080 SF</dd><dt>Sheets</dt><dd>6,750 EA</dd></dl></li>
+        <li data-t="ceilings"><button type="button" aria-pressed="false"><span>Ceilings</span><span class="q">22,510 SF</span></button><dl><dt>Lay-in tiles, 2 × 4</dt><dd>2,905 EA</dd></dl></li>
+        <li data-t="flooring"><button type="button" aria-pressed="false"><span>Flooring</span><span class="q">84,780 SF</span></button><dl><dt>Vinyl plank</dt><dd>40,110 SF</dd><dt>Carpet</dt><dd>17,100 SF</dd><dt>Tile</dt><dd>27,570 SF</dd></dl></li>
+        <li data-t="glazing"><button type="button" aria-pressed="false"><span>Glazing</span><span class="q">18,370 SF</span></button><dl><dt>Windows and balcony doors</dt><dd>344 EA</dd><dt>Storefront</dt><dd>7,230 SF</dd></dl></li>
+        <li data-t="envelope"><button type="button" aria-pressed="false"><span>Envelope</span><span class="q">37,310 SF</span></button><dl><dt>Wall panels</dt><dd>18,950 SF</dd><dt>Roof and terrace insulation</dt><dd>18,360 SF</dd></dl></li>
+        <li data-t="metals"><button type="button" aria-pressed="false"><span>Misc metals</span><span class="q">2,000 LF</span></button><dl><dt>Guardrail</dt><dd>2,000 LF</dd><dt>Stair flights</dt><dd>12 EA</dd></dl></li>
+        <li data-t="painting"><button type="button" aria-pressed="false"><span>Painting</span><span class="q">170,450 SF</span></button><dl><dt>Walls</dt><dd>147,370 SF</dd><dt>Board ceilings</dt><dd>23,080 SF</dd><dt>Doors, both sides</dt><dd>762 SIDES</dd></dl></li>
+<!-- /model:lines -->
+      </ul>
+      <p class="price" id="price" hidden><span id="price-q"></span><label><span aria-hidden="true">$</span><input id="price-r" inputmode="decimal" autocomplete="off" placeholder="rate" /></label><output id="price-a" for="price-r">$0</output></p>
+      <p class="sr-only" id="said" aria-live="polite"></p>
+      <p class="next"><a class="cta" id="next" href="#quote">Send your drawings</a><span id="from"></span></p>
+    </div>
+    <img class="shot" id="shot" src="/assets/home/still/open.webp" srcset="/assets/home/still/open-m.webp 1100w, /assets/home/still/open.webp 1600w" sizes="(min-width: 900px) 62vw, 92vw" width="1600" height="1200" loading="lazy" alt="The same building opened up floor by floor" />
+  </section>
+
+  <section class="act plan sheet" id="sheet" aria-labelledby="plan-h">
     <figure>
         <svg viewBox="40 132 742 500" width="742" height="500" role="img" aria-label="Marked-up foundation plan. Strip footings, column pads, raft, walls and slab each have their own colour, matching the list of quantities.">
+<g class="paper" aria-hidden="true"><rect x="16" y="110" width="794" height="600" fill="#C9D0CA"/><rect x="14" y="106" width="794" height="600" fill="#fff"/><g fill="none" stroke="#16232B"><rect x="24" y="116" width="774" height="580" stroke-width="2"/><path d="M24 646H798" stroke-width="1.4"/><path d="M180 646V696M560 646V696M690 646V696" stroke-width="1"/></g><rect x="103" y="659" width="42" height="25" fill="#FFD84D"/><g fill="#16232B" font-family="Big Shoulders, Arial Narrow, sans-serif" font-weight="800" font-size="20" text-anchor="middle"><text x="76" y="679">SHARP</text><text x="124" y="679">BID</text></g><g fill="#16232B" font-family="IBM Plex Sans, Arial, sans-serif"><text x="196" y="669.5" font-size="15" font-weight="600">Foundation plan</text><text x="196" y="686" font-size="10.5" fill="#46575F">One parkade level below grade. Sample, fictitious project.</text><text x="744" y="679.5" font-size="24" font-weight="600" text-anchor="middle">S-101</text></g><text x="576" y="675" font-size="12" font-family="IBM Plex Mono, monospace" fill="#16232B">Scale 1:200</text></g>
           <g data-k="SOG"><rect x="112" y="214" width="646.8" height="352" fill="#2FA55F" fill-opacity=".16"/><path d="M250.6 214V566" stroke="#B4342B" stroke-width="1.8" stroke-dasharray="9 6"/><path d="M343 214V566" stroke="#B4342B" stroke-width="1.8" stroke-dasharray="9 6"/><path d="M527.8 214V566" stroke="#B4342B" stroke-width="1.8" stroke-dasharray="9 6"/><path d="M620.2 214V566" stroke="#B4342B" stroke-width="1.8" stroke-dasharray="9 6"/></g>
           <g aria-hidden="true"><g stroke="#46575F" stroke-width=".8" stroke-dasharray="14 4 2 4" opacity=".6"><path d="M112 196V596"/><path d="M204.4 196V596"/><path d="M296.8 196V596"/><path d="M389.2 196V596"/><path d="M481.6 196V596"/><path d="M574 196V596"/><path d="M666.4 196V596"/><path d="M758.8 196V596"/><path d="M76 566H774"/><path d="M76 478H774"/><path d="M76 390H774"/><path d="M76 302H774"/><path d="M76 214H774"/></g></g>
           <g data-k="SF1"><g fill="#E0701F" fill-opacity=".8"><rect x="126.85" y="560.5" width="637.45" height="11" /><rect x="126.85" y="208.5" width="637.45" height="11" /><rect x="753.3" y="219.5" width="11" height="341" /></g></g>
@@ -216,10 +312,11 @@
           <g data-k="WC" class="lbl"><rect x="700.3" y="510.5" width="55.4" height="19" fill="#fff" stroke="#16232B" stroke-width="1.6"/><text x="728" y="524" text-anchor="middle" font-size="11.5" font-weight="500" fill="#16232B">W1 300</text></g>
           <g data-k="MF1" class="lbl"><rect x="432.65" y="330.5" width="34.7" height="19" fill="#fff" stroke="#21A8BC" stroke-width="1.6"/><text x="450" y="344" text-anchor="middle" font-size="11.5" font-weight="500" fill="#16232B">MF1</text></g>
         </svg>
-      <figcaption class="note">Sheet S-101, foundation plan, from our sample on a fictitious project.</figcaption>
     </figure>
-    <table class="takeoff">
-      <caption>Pick a line to see where it was measured.</caption>
+    <aside>
+      <h2 id="plan-h">Every number has its mark.</h2>
+          <table class="takeoff">
+      <caption>Pick a line to find it on the drawing.</caption>
       <thead><tr><th scope="col">Item</th><th scope="col">Concrete, m³</th><th scope="col">Forms, m²</th></tr></thead>
       <tbody>
             <tr data-k="SF1"><th scope="row"><button type="button" aria-pressed="false"><span class="sw" style="--c:#E0701F"></span><span><b>Strip footings</b><small>Grids A, E and 8</small></span></button></th><td class="num">58.76</td><td class="num forms">117.52</td></tr>
@@ -230,13 +327,21 @@
             <tr data-k="WC"><th scope="row"><button type="button" aria-pressed="false"><span class="sw" style="--c:#16232B"></span><span><b>Walls, columns</b><small>W1, CW1, PL1, C1</small></span></button></th><td class="num">259.65</td><td class="num forms">1,594.99</td></tr>
             <tr data-k="SOG"><th scope="row"><button type="button" aria-pressed="false"><span class="sw" style="--c:#2FA55F"></span><span><b>Slab on grade</b><small>1,741 m² in 5 pours</small></span></button></th><td class="num">261.17</td><td class="num forms">19.02</td></tr>
       </tbody>
-      <tfoot><tr><th scope="row">Total, ramp not included</th><td class="num">832.40</td><td class="num forms">1,988.75</td></tr></tfoot>
+      <tfoot><tr><th scope="row">Total, ramp not included</th><td class="num">832.40</td><td class="num forms">1,988.75</td></tr><tr class="yours"><th scope="row">Your rates</th><td class="num"><label><span aria-hidden="true">$</span><input id="rate-c" aria-label="Your rate per cubic metre of concrete" inputmode="decimal" autocomplete="off" placeholder="/m³" /></label></td><td class="num forms"><label><span aria-hidden="true">$</span><input id="rate-f" aria-label="Your rate per square metre of forms" inputmode="decimal" autocomplete="off" placeholder="/m²" /></label></td></tr><tr class="answer"><th scope="row">Your number</th><td class="num" colspan="2" id="answer" aria-live="polite">$0</td></tr></tfoot>
     </table>
-  </div>
 
-  <section id="quote" class="send" aria-labelledby="send-title">
-    <h2 id="send-title">Get a fixed quote</h2>
-    <p>A price and delivery date in 4 business hours.</p>
+    </aside>
+  </section>
+</div></div>
+
+<section class="dispatch" id="quote" aria-labelledby="send-title">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="send-title">Send your drawings.</h2>
+      <p>A fixed price and a delivery date come back in 4 business hours.</p>
+    </div>
+    <div class="night" id="night"><img class="shot" src="/assets/home/still/night.webp" srcset="/assets/home/still/night-m.webp 1100w, /assets/home/still/night.webp 1600w" sizes="(min-width: 960px) 55vw, 92vw" width="1600" height="960" loading="lazy" alt="The same building at night, with lights on in the windows" /></div>
+    <div class="send">
 <!-- #send-form -->
       <form class="send-form" id="quote-form" data-upload action="https://formspree.io/f/mpqoylwk" method="POST">
         <div class="field">
@@ -308,104 +413,65 @@
         <p>More drawings or an addendum? Email <a id="received-mail" href="mailto:info@sharpbid.ca">info@sharpbid.ca</a>.</p>
       </div>
 <!-- /#send-form -->
-  </section>
-
-  <div class="next">
-    <h2 class="visually-hidden">What happens after you send drawings</h2>
-    <ol>
-      <li><strong>In 4 business hours</strong><span>You get a fixed price and a delivery date by email.</span></li>
+    </div>
+    <ol class="after">
+      <li><strong>You get</strong><span>A marked-up set and an Excel workbook, by CSI division or your own cost codes.</span></li>
       <li><strong>When you accept</strong><span>A 50% deposit starts the work.</span></li>
-      <li><strong>On the date</strong><span>The takeoff arrives and the balance is due. If we are late, you pay half.</span></li>
+      <li><strong>On the date</strong><span>Your takeoff arrives and the balance is due.</span></li>
+      <li><strong>If we are late</strong><span>You pay half.</span></li>
+      <li><strong>Behind it</strong><span>15+ years of senior estimating on multifamily and commercial projects.</span></li>
     </ol>
   </div>
-</div>
+</section>
 
-<section class="proof band">
+<section class="others band" aria-labelledby="others-h">
   <div class="wrap">
-    <h2>Every number in your bid has a mark on the drawing behind it.</h2>
-    <div class="proof-lead">
-      <img src="/assets/art/roofing-a110.webp" width="1336" height="900" loading="lazy" alt="Marked-up roof plan showing drains, slopes, crickets, curbs and parapet in separate colours" />
-      <div>
-        <h3>Roofing, sheet A-110</h3>
-        <dl class="qty"><dt>Main roof, 2-ply SBS</dt><dd class="num">14,680 SF</dd><dt>Parapet membrane</dt><dd class="num">1,560 SF</dd><dt>Metal parapet cap</dt><dd class="num">524 LF</dd><dt>Drains and overflows</dt><dd class="num">12 EA</dd><dt>Pipe penetrations</dt><dd class="num">9 EA</dd></dl>
-      </div>
+    <h2 id="others-h">Your trade, marked the same way.</h2>
+    <div class="row">
+      <div><img src="/assets/art/roofing-a110.webp" width="1336" height="900" loading="lazy" alt="Marked-up roof plan showing drains, slopes, crickets, curbs and parapet in separate colours" /><h3>Roofing</h3><p>14,680 SF of membrane, 524 LF of cap, 12 drains and overflows</p></div>
+      <div><img src="/assets/art/glazing-a201.webp" width="1380" height="840" loading="lazy" alt="Marked-up building elevation showing curtain wall, storefront and punched windows in separate colours" /><h3>Glazing</h3><p>720 SF of vision glass, 501 LF of framing</p></div>
+      <div><img src="/assets/art/stair-a501.webp" width="1444" height="874" loading="lazy" alt="Marked-up exit stair plan showing flights, handrails, guard, lintels and embed plates in separate colours" /><h3>Misc metals</h3><p>6 pan flights, 85 LF of handrail, 79 LF of guard</p></div>
     </div>
-    <div class="proof-pair">
-      <div>
-        <img src="/assets/art/glazing-a201.webp" width="1380" height="840" loading="lazy" alt="Marked-up building elevation showing curtain wall, storefront and punched windows in separate colours" />
-        <h3>Glazing, sheet A-201</h3>
-        <dl class="qty"><dt>Curtain wall vision glass</dt><dd class="num">720 SF</dd><dt>Curtain wall framing</dt><dd class="num">501 LF</dd><dt>Perimeter sealant</dt><dd class="num">394 LF</dd></dl>
-      </div>
-      <div>
-        <img src="/assets/art/stair-a501.webp" width="1444" height="874" loading="lazy" alt="Marked-up exit stair plan showing flights, handrails, guard, lintels and embed plates in separate colours" />
-        <h3>Misc metals, sheet A-501</h3>
-        <dl class="qty"><dt>Steel pan flights</dt><dd class="num">6 EA</dd><dt>Wall handrail, on slope</dt><dd class="num">85 LF</dd><dt>Guard with handrail</dt><dd class="num">79 LF</dd></dl>
-      </div>
-    </div>
-    <p class="note">All three are samples on fictitious projects. Client drawings and numbers are never shared.</p>
+    <p class="downloads">Open a full sample:
+      <a href="/downloads/SharpBid-Sample-Takeoff-Flooring.xlsx" download>Flooring workbook</a>
+      <a href="/downloads/SharpBid-Sample-Takeoff-Concrete-Foundations.xlsx" download>Concrete workbook</a>
+      <a href="/downloads/SharpBid-Sample-Takeoff-Concrete-Foundations-Markup.pdf" download>Concrete markup (PDF)</a>
+      <a href="/downloads/SharpBid-Sample-Takeoff-Cladding.xlsx" download>Cladding workbook</a></p>
+    <p class="note">Samples on fictitious projects. Client drawings are never shared.</p>
   </div>
 </section>
 
-<section id="sample" class="tint">
-  <div class="wrap workbook">
-    <div>
-      <h2>A workbook that is waiting for your rates.</h2>
-      <ul>
-        <li><strong>Excel quantities</strong> by CSI division or your own cost codes, in metric or imperial.</li>
-        <li><strong>Marked-up PDF set</strong> with every measured area in colour, so you can check any line.</li>
-        <li><strong>Assumptions and exclusions</strong> on one page, ready to carry into your quote.</li>
-        <li><strong>One revision round</strong> and bid-period addenda are included.</li>
-      </ul>
-      <p class="downloads">Open a full sample: <br /><a href="/downloads/SharpBid-Sample-Takeoff-Flooring.xlsx" download>Flooring workbook</a><a href="/downloads/SharpBid-Sample-Takeoff-Concrete-Foundations.xlsx" download>Concrete workbook</a><a href="/downloads/SharpBid-Sample-Takeoff-Concrete-Foundations-Markup.pdf" download>Concrete markup (PDF)</a></p>
-    </div>
-    <div class="rates">
-      <table id="rates">
-        <caption>Yellow cells are yours. Type a rate and the workbook prices itself.</caption>
-        <thead><tr><th scope="col">Our quantity</th><th scope="col">Your rate</th><th scope="col">Total</th></tr></thead>
-        <tbody>
-          <tr data-qty="1720"><th scope="row">Metal studs<span>1,720 LF</span></th><td><label><span aria-hidden="true">$</span><input aria-label="Your rate for metal studs, per LF" inputmode="decimal" autocomplete="off" placeholder="rate" /></label></td><td class="num">$0</td></tr>
-          <tr data-qty="6880"><th scope="row">Gypsum board<span>6,880 SF</span></th><td><label><span aria-hidden="true">$</span><input aria-label="Your rate for gypsum board, per SF" inputmode="decimal" autocomplete="off" placeholder="rate" /></label></td><td class="num">$0</td></tr>
-          <tr data-qty="4610"><th scope="row">Acoustic ceiling<span>4,610 SF</span></th><td><label><span aria-hidden="true">$</span><input aria-label="Your rate for acoustic ceiling, per SF" inputmode="decimal" autocomplete="off" placeholder="rate" /></label></td><td class="num">$0</td></tr>
-          <tr data-qty="5980"><th scope="row">Carpet tile<span>5,980 SF</span></th><td><label><span aria-hidden="true">$</span><input aria-label="Your rate for carpet tile, per SF" inputmode="decimal" autocomplete="off" placeholder="rate" /></label></td><td class="num">$0</td></tr>
-          <tr data-qty="1860"><th scope="row">Resilient base<span>1,860 LF</span></th><td><label><span aria-hidden="true">$</span><input aria-label="Your rate for resilient base, per LF" inputmode="decimal" autocomplete="off" placeholder="rate" /></label></td><td class="num">$0</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row" colspan="2">Your number</th><td class="num" id="rates-total">$0</td></tr></tfoot>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="trades" class="band">
+<section class="prices-band" id="trades">
   <div class="wrap prices">
     <div>
       <h2>Prices, up front.</h2>
-      <p>The starting price covers one trade up to the project size shown. Bigger sets get a fixed quote within 4 business hours.</p>
-      <p><strong>50% deposit to start, balance on delivery.</strong> Your quote fixes the price and the delivery date. If we miss the date, you pay half.</p>
+      <p>The starting price covers one trade on a project up to the size shown. Bigger sets get a fixed quote within 4 business hours.</p>
+      <p><strong>50% deposit to start, balance on delivery.</strong></p>
       <p>We also take off <a href="/division-9-interiors-takeoffs">full Division 9 packages</a>, <a href="/landscape-site-takeoffs">landscape and site works</a> and <a href="/material-takeoffs">material lists</a>, and we <a href="/bid-leveling">level sub bids</a>.</p>
       <p>Bidding every month? <a href="/monthly-plans">See monthly plans</a></p>
     </div>
     <table>
-      <thead><tr><th scope="col">Trade</th><th scope="col">Covers up to</th><th scope="col">From</th></tr></thead>
+      <thead><tr><th scope="col">Trade</th><th scope="col">Projects up to</th><th scope="col">From</th></tr></thead>
       <tbody>
-          <tr><th scope="row"><a href="/flooring-takeoffs">Flooring</a></th><td class="num quiet">15,000 SF</td><td class="num">$450</td></tr>
-          <tr><th scope="row"><a href="/drywall-steel-stud-takeoffs">Drywall and steel stud</a></th><td class="num quiet">8,000 SF</td><td class="num">$450</td></tr>
-          <tr><th scope="row"><a href="/acoustic-ceiling-takeoffs">Acoustic ceilings</a></th><td class="num quiet">8,000 SF</td><td class="num">$450</td></tr>
-          <tr><th scope="row"><a href="/painting-takeoffs">Painting</a></th><td class="num quiet">10,000 SF</td><td class="num">$450</td></tr>
-          <tr><th scope="row"><a href="/concrete-formwork-takeoffs">Concrete and formwork, low-rise</a></th><td class="num quiet">5,000 SF</td><td class="num">$500</td></tr>
-          <tr><th scope="row"><a href="/misc-metals-takeoffs">Misc metals</a></th><td class="num quiet">10,000 SF</td><td class="num">$600</td></tr>
-          <tr><th scope="row"><a href="/roofing-envelope-takeoffs">Roofing and envelope</a></th><td class="num quiet">10,000 SF</td><td class="num">$600</td></tr>
-          <tr><th scope="row"><a href="/framing-takeoffs">Framing, walls and sheathing</a></th><td class="num quiet">10,000 SF</td><td class="num">$600</td></tr>
-          <tr><th scope="row"><a href="/glazing-takeoffs">Glazing</a></th><td class="num quiet">10,000 SF</td><td class="num">$900</td></tr>
+        <tr data-t="flooring"><th scope="row"><a href="/flooring-takeoffs">Flooring</a><span>Every finish by room and spec, base and transitions in LF</span></th><td class="num quiet">15,000 SF</td><td class="num">$450</td></tr>
+        <tr data-t="drywall framing"><th scope="row"><a href="/drywall-steel-stud-takeoffs">Drywall and steel stud</a><span>Partitions by type with layers and ratings, framing LF, ceilings and bulkheads</span></th><td class="num quiet">8,000 SF</td><td class="num">$450</td></tr>
+        <tr data-t="ceilings"><th scope="row"><a href="/acoustic-ceiling-takeoffs">Acoustic ceilings</a><span>Areas by ceiling type, grid LF, perimeter trim, bulkheads</span></th><td class="num quiet">8,000 SF</td><td class="num">$450</td></tr>
+        <tr data-t="painting"><th scope="row"><a href="/painting-takeoffs">Painting</a><span>Walls and ceilings by substrate and finish, doors and frames each side</span></th><td class="num quiet">10,000 SF</td><td class="num">$450</td></tr>
+        <tr data-t="concrete"><th scope="row"><a href="/concrete-formwork-takeoffs">Concrete and formwork, low-rise</a><span>Volumes by element, form contact area, finishing, joints</span></th><td class="num quiet">5,000 SF</td><td class="num">$500</td></tr>
+        <tr data-t="metals"><th scope="row"><a href="/misc-metals-takeoffs">Misc metals</a><span>Guards and handrails by detail, stairs per flight, lintels, embeds</span></th><td class="num quiet">10,000 SF</td><td class="num">$600</td></tr>
+        <tr data-t="envelope"><th scope="row"><a href="/roofing-envelope-takeoffs">Roofing and envelope</a><span>Roof assemblies, cladding by elevation, insulation, air and vapour barriers</span></th><td class="num quiet">10,000 SF</td><td class="num">$600</td></tr>
+        <tr><th scope="row"><a href="/framing-takeoffs">Framing, walls and sheathing</a><span>Wall and sheathing areas by type and floor. Full lumber breakdown from $1,500</span></th><td class="num quiet">10,000 SF</td><td class="num">$600</td></tr>
+        <tr data-t="glazing"><th scope="row"><a href="/glazing-takeoffs">Glazing</a><span>Curtain wall by elevation, storefront, windows by type, glass makeups, sealant</span></th><td class="num quiet">10,000 SF</td><td class="num">$900</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section id="faq" class="band">
+<section id="faq" class="questions">
   <div class="wrap ask">
     <div id="where">
       <h2>Questions subs ask first.</h2>
-      <p class="quiet" style="margin-top:20px;max-width:30em">We work from Vancouver for subcontractors in <a href="/takeoff-services-british-columbia">British Columbia</a>, <a href="/takeoff-services-alberta">Alberta</a>, <a href="/takeoff-services-ontario">Ontario</a>, <a href="/takeoff-services-prairies">Saskatchewan and Manitoba</a>, and anywhere else in Canada. Everything is digital.</p>
+      <p>We measure quantities off construction drawings, and you price the work with your own unit rates. Based in Vancouver, working for specialty subcontractors anywhere in Canada.</p>
     </div>
     <div class="faq">
       <details>
@@ -418,29 +484,49 @@
       </details>
       <details>
         <summary>How fast is turnaround?</summary>
-        <div class="a">A fixed price and a delivery date come back within 4 business hours of you sending drawings. The delivery date depends on the set, and it is written into the quote. Same-day rush is +50%.</div>
+        <div class="a">A fixed price and a delivery date come back within 4 business hours of you sending drawings. Single-trade takeoffs are next business day as standard. Larger sets get a firm delivery date with the quote. Same-day rush is +50%.</div>
       </details>
       <details>
         <summary>How does the on-time guarantee work?</summary>
         <div class="a">Every written quote includes a delivery date. If the takeoff arrives after that date, you pay half. If an addendum changes the scope, the new date is confirmed in writing.</div>
       </details>
       <details>
+        <summary>What about revisions and addenda?</summary>
+        <div class="a">One revision round is included with every takeoff, and so are addenda issued during the bid period. They are part of the service, not an extra.</div>
+      </details>
+      <details>
         <summary>Do you price the work too?</summary>
-        <div class="a">Not by default. You know your unit rates, crews and suppliers better than anyone. If you want them, price placeholders are +15% and a quote template is +$150.</div>
+        <div class="a">Not by default. You know your unit rates, crews and suppliers better than anyone. If you want them, price placeholders are +15%, and a quote template that gets your number to the GC in a clean format is +$150.</div>
       </details>
       <details>
         <summary>What trades do you not cover?</summary>
         <div class="a">Mechanical and electrical, Divisions 21 through 28. Most other CSI MasterFormat divisions are covered.</div>
       </details>
       <details>
+        <summary>Do you work outside Metro Vancouver?</summary>
+        <div class="a">Yes. Everything is digital, so we work for subcontractors across Canada, including <a href="/takeoff-services-british-columbia">British Columbia</a>, <a href="/takeoff-services-alberta">Alberta</a>, <a href="/takeoff-services-ontario">Ontario</a>, and <a href="/takeoff-services-prairies">Saskatchewan and Manitoba</a>.</div>
+      </details>
+      <details>
+        <summary>Are quantities metric or imperial?</summary>
+        <div class="a">Whichever you bid in. Commercial and institutional sets in Canada are commonly metric, and residential work is often imperial. Tell us which you price with, or ask for both columns.</div>
+      </details>
+      <details>
         <summary>What software do you use?</summary>
         <div class="a">On-Screen Takeoff and Bluebeam Revu for measurement, and Excel for the workbook. You need no special software to open any of it.</div>
+      </details>
+      <details>
+        <summary>Is the sample takeoff from a real project?</summary>
+        <div class="a">The format is exactly what clients receive. The project is fictitious. Client drawings and numbers are never shared, and yours will be treated the same way.</div>
+      </details>
+      <details>
+        <summary>Why the $450 minimum?</summary>
+        <div class="a">Below that, a senior review can’t add enough to be worth your money. SharpBid is for the bids where getting the quantities right changes whether you win, and what you make.</div>
       </details>
     </div>
   </div>
 </section>
 
-<section class="closing band">
+<section class="closing">
   <div class="wrap">
     <h2>Got a set open right now?</h2>
     <a class="bigmail" href="mailto:info@sharpbid.ca?subject=Drawings%20for%20a%20fixed%20quote">info@sharpbid.ca</a>
@@ -522,9 +608,16 @@
   </div>
 </footer>
 <!-- /#footer -->
+<p class="motion"><button type="button" id="swap" hidden>Show still pictures instead of the 3D model</button></p>
 
-<script src="/assets/site.js" defer></script>
-<script src="/assets/upload.js" defer></script>
-<script src="/assets/v5.js" defer></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/upload.js"></script>
+<script src="/assets/v5.js"></script>
+<script>
+/* the 3D files are only fetched by devices that will show them; they run in this order */
+(document.documentElement.classList.contains('live') ? ['three.slim', 'scene', 'page'] : ['page']).forEach(function (f) {
+  var s = document.createElement('script'); s.src = '/assets/home/' + f + '.js'; s.async = false; document.body.appendChild(s);
+});
+</script>
 </body>
 </html>

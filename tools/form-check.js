@@ -178,7 +178,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
     }
     await m.evaluate(() => document.getElementById("quote").scrollIntoView());
     await m.waitForTimeout(700);
-    const barOff = await m.evaluate(() => document.querySelector(".sticky-bar").classList.contains("off"));
+    const barOff = await m.evaluate(() => { const b = document.querySelector(".sticky-bar"); return b.classList.contains("off") || getComputedStyle(b).display === "none"; }); /* the homepage has a quote button in its top bar instead */
     row.mobile = mob.overflow <= 0 && mob.bar === "#quote" && barOff ? "ok" : "NO";
     if (mob.overflow > 0) fail(url, mob.overflow + "px sideways scroll at 375px");
     if (mob.bar !== "#quote") fail(url, "sticky bar quote link is " + mob.bar);

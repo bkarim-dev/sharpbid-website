@@ -52,7 +52,7 @@
 .v5 .nav-links a:not(.btn):hover { text-decoration: underline; }
 .v5 .nav .btn, .v5 .menu-btn { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; border: 0; border-radius: 4px; min-height: 44px; }
 .v5 .nav .btn:hover { transform: none; box-shadow: none; background: #FFCB1F; }
-.v5 .menu-btn { background: var(--paper); font-size: 15px; padding: 0 16px; }
+.v5 .menu-btn { background: var(--paper); font-size: 15px; padding: 0 16px; text-transform: none; }
 .v5 footer { border-top: 0; background: var(--paper); line-height: 1.5; }
 .v5 .tblock > div { border-right: 0; padding-top: 48px; }
 .v5 .tblock h3.foot-h { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink); }
