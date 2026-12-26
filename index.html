@@ -40,7 +40,14 @@
   <link rel="apple-touch-icon" href="/logo192.png?v=4" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CHM6RB8YY1"></script>
   <script>
-    window['ga-disable-G-CHM6RB8YY1'] = !/(^|\.)sharpbid\.ca$/.test(location.hostname); /* previews and tests are not visits */
+    /* previews and tests are not visits, and neither are our own: open the site once with ?me=1 to stop counting a device, ?me=0 to count it again */
+    window['ga-disable-G-CHM6RB8YY1'] = (function () {
+      try {
+        var me = /[?&]me=([01])(&|$)/.exec(location.search);
+        if (me) localStorage.setItem('sb_me', me[1]);
+        return localStorage.getItem('sb_me') === '1';
+      } catch (e) { return false; }
+    })() || !/(^|\.)sharpbid\.ca$/.test(location.hostname);
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -367,6 +374,7 @@
             <option>Concrete / formwork</option>
             <option>Framing / wood-frame</option>
             <option>Division 9 interiors package</option>
+            <option>Civil / earthworks</option>
             <option>Landscape / site works</option>
             <option>Material list (GC / supplier)</option>
             <option>Bid leveling / scope-gap analysis</option>
@@ -456,7 +464,7 @@
       <h2>Prices, up front.</h2>
       <p>The starting price covers one trade on a project up to the size shown. Bigger sets get a fixed quote within 4 business hours.</p>
       <p><strong>50% deposit to start, balance on delivery.</strong></p>
-      <p>We also take off <a href="/division-9-interiors-takeoffs">full Division 9 packages</a>, <a href="/landscape-site-takeoffs">landscape and site works</a> and <a href="/material-takeoffs">material lists</a>, and we <a href="/bid-leveling">level sub bids</a>.</p>
+      <p>We also take off <a href="/division-9-interiors-takeoffs">full Division 9 packages</a>, <a href="/civil-earthworks-takeoffs">civil and earthworks</a>, <a href="/landscape-site-takeoffs">landscape and site works</a> and <a href="/material-takeoffs">material lists</a>, and we <a href="/bid-leveling">level sub bids</a>.</p>
       <p>Bidding every month? <a href="/monthly-plans">See monthly plans</a></p>
     </div>
     <table>
@@ -566,6 +574,7 @@
         <li><a href="/concrete-formwork-takeoffs">Concrete &amp; formwork takeoffs</a></li>
         <li><a href="/framing-takeoffs">Framing takeoffs</a></li>
         <li><a href="/division-9-interiors-takeoffs">Division 9 interiors takeoffs</a></li>
+        <li><a href="/civil-earthworks-takeoffs">Civil &amp; earthworks takeoffs</a></li>
         <li><a href="/landscape-site-takeoffs">Landscape &amp; site takeoffs</a></li>
       </ul>
     </div>

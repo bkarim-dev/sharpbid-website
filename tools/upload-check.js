@@ -178,7 +178,7 @@ function ok(name, cond, detail) {
     await v.page.waitForFunction(() => /emailed you a copy/.test(document.getElementById("received-next").textContent), null, { timeout: 5000 }).catch(() => {});
     const m = mails.pop() || {};
     ok("one reply emailed, with the reference and terms", m.to && m.to[0] === "upload-check@example.com" && m.reply_to === "info@sharpbid.ca" && m.text.includes(lead.reference) && m.text.includes("Files received: 3") && m.text.includes("50% deposit") && mails.length === 0, m);
-    ok("events: form start, quote request, drawings upload", (await v.events("form_start")).length === 1 && (await v.events("generate_lead")).length === 1 && ((await v.events("drawings_upload"))[0] || {}).files === 3, [await v.events("generate_lead"), await v.events("drawings_upload")]);
+    ok("events: quote request and drawings upload, with form start left to GA4", (await v.events("form_start")).length === 0 && (await v.events("generate_lead")).length === 1 && ((await v.events("drawings_upload"))[0] || {}).files === 3, [await v.events("generate_lead"), await v.events("drawings_upload")]);
     ok("focus moves to the receipt", await v.page.evaluate(() => document.activeElement.id === "received-title"));
     ok("no script errors", !v.errors.length, v.errors);
     await v.ctx.close();

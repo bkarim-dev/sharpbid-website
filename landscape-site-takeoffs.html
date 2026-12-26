@@ -25,7 +25,14 @@
   <link rel="apple-touch-icon" href="/logo192.png?v=4" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CHM6RB8YY1"></script>
   <script>
-    window['ga-disable-G-CHM6RB8YY1'] = !/(^|\.)sharpbid\.ca$/.test(location.hostname); /* previews and tests are not visits */
+    /* previews and tests are not visits, and neither are our own: open the site once with ?me=1 to stop counting a device, ?me=0 to count it again */
+    window['ga-disable-G-CHM6RB8YY1'] = (function () {
+      try {
+        var me = /[?&]me=([01])(&|$)/.exec(location.search);
+        if (me) localStorage.setItem('sb_me', me[1]);
+        return localStorage.getItem('sb_me') === '1';
+      } catch (e) { return false; }
+    })() || !/(^|\.)sharpbid\.ca$/.test(location.hostname);
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -120,7 +127,7 @@
         "name": "Do you include civil work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately."
+          "text": "Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately. See civil and earthworks takeoffs."
         }
       },
       {
@@ -244,7 +251,7 @@
       </details>
       <details>
         <summary>Do you include civil work?</summary>
-        <div class="a">Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately.</div>
+        <div class="a">Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately. See <a href="/civil-earthworks-takeoffs">civil and earthworks takeoffs</a>.</div>
       </details>
       <details>
         <summary>Do you price the work?</summary>
@@ -282,6 +289,7 @@
             <option>Concrete / formwork</option>
             <option>Framing / wood-frame</option>
             <option>Division 9 interiors package</option>
+            <option>Civil / earthworks</option>
             <option>Landscape / site works</option>
             <option>Material list (GC / supplier)</option>
             <option>Bid leveling / scope-gap analysis</option>
@@ -370,6 +378,7 @@
         <li><a href="/concrete-formwork-takeoffs">Concrete &amp; formwork takeoffs</a></li>
         <li><a href="/framing-takeoffs">Framing takeoffs</a></li>
         <li><a href="/division-9-interiors-takeoffs">Division 9 interiors takeoffs</a></li>
+        <li><a href="/civil-earthworks-takeoffs">Civil &amp; earthworks takeoffs</a></li>
         <li><a href="/landscape-site-takeoffs">Landscape &amp; site takeoffs</a></li>
       </ul>
     </div>

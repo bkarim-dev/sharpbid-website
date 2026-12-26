@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Monthly Takeoff Plans for Subcontractors | SharpBid</title>
-  <meta name="description" content="Monthly takeoff plans for Canadian subcontractors: 2, 4 or 6 takeoffs a month from $1,500. Month to month, and unused takeoffs roll over." />
+  <title>Outsourced Estimating for Subcontractors | SharpBid</title>
+  <meta name="description" content="Outsourced estimating for Canadian subcontractors: 2, 4 or 6 takeoffs a month from $1,500. Month to month, and unused takeoffs roll over." />
   <link rel="canonical" href="https://sharpbid.ca/monthly-plans" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Monthly Takeoff Plans for Subcontractors | SharpBid" />
-  <meta property="og:description" content="Monthly takeoff plans for Canadian subcontractors: 2, 4 or 6 takeoffs a month from $1,500. Month to month, and unused takeoffs roll over." />
+  <meta property="og:title" content="Outsourced Estimating for Subcontractors | SharpBid" />
+  <meta property="og:description" content="Outsourced estimating for Canadian subcontractors: 2, 4 or 6 takeoffs a month from $1,500. Month to month, and unused takeoffs roll over." />
   <meta property="og:url" content="https://sharpbid.ca/monthly-plans" />
   <!-- #head-common -->
   <script>document.documentElement.className += " js";</script>
@@ -25,7 +25,14 @@
   <link rel="apple-touch-icon" href="/logo192.png?v=4" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CHM6RB8YY1"></script>
   <script>
-    window['ga-disable-G-CHM6RB8YY1'] = !/(^|\.)sharpbid\.ca$/.test(location.hostname); /* previews and tests are not visits */
+    /* previews and tests are not visits, and neither are our own: open the site once with ?me=1 to stop counting a device, ?me=0 to count it again */
+    window['ga-disable-G-CHM6RB8YY1'] = (function () {
+      try {
+        var me = /[?&]me=([01])(&|$)/.exec(location.search);
+        if (me) localStorage.setItem('sb_me', me[1]);
+        return localStorage.getItem('sb_me') === '1';
+      } catch (e) { return false; }
+    })() || !/(^|\.)sharpbid\.ca$/.test(location.hostname);
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -85,7 +92,7 @@
 <header class="intro">
   <div class="wrap">
     <h1>More bids out. <br />Nobody added to payroll.</h1>
-    <p>SharpBid is an on-call estimating desk for Canadian subcontractors. Book a set number of takeoffs each month. We send back the quantities, you price the work.</p>
+    <p>SharpBid is an outsourced estimating desk, on call for Canadian subcontractors. Book a set number of takeoffs each month. We send back the quantities, you price the work.</p>
   </div>
 </header>
 
@@ -161,7 +168,7 @@
       <li><strong>Check us against your own count</strong><span>Every quantity is marked on the drawings, so you can test any line in minutes.</span></li>
       <li><strong>Move to a plan if it earned it</strong><span>Start the month after, at the size that fits your tender calendar.</span></li>
     </ol>
-    <p class="deal">50% deposit before work starts, balance on delivery. Same terms for single jobs and plans.</p>
+    <p class="deal">Single jobs: 50% deposit before work starts, balance on delivery. Plans: each month is paid upfront, and starts the day payment lands.</p>
   </div>
 </section>
 
@@ -195,6 +202,7 @@
             <option>Concrete / formwork</option>
             <option>Framing / wood-frame</option>
             <option>Division 9 interiors package</option>
+            <option>Civil / earthworks</option>
             <option>Landscape / site works</option>
             <option>Material list (GC / supplier)</option>
             <option>Bid leveling / scope-gap analysis</option>
@@ -277,6 +285,7 @@
         <li><a href="/concrete-formwork-takeoffs">Concrete &amp; formwork takeoffs</a></li>
         <li><a href="/framing-takeoffs">Framing takeoffs</a></li>
         <li><a href="/division-9-interiors-takeoffs">Division 9 interiors takeoffs</a></li>
+        <li><a href="/civil-earthworks-takeoffs">Civil &amp; earthworks takeoffs</a></li>
         <li><a href="/landscape-site-takeoffs">Landscape &amp; site takeoffs</a></li>
       </ul>
     </div>

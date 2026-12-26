@@ -2275,6 +2275,149 @@ Material-only takeoffs
 Drywall takeoff checklist
 
 ========================================================================
+SOURCE: https://sharpbid.ca/civil-earthworks-takeoffs
+TITLE: Civil & Earthworks Takeoff Services in Canada | SharpBid
+========================================================================
+
+DIV 31 · 32 · 33 · CIVIL & EARTHWORKS
+
+# Civil and earthworks takeoffs
+
+Send the civil set. SharpBid measures the dirt, the pipe and the pavement, and hands back a quantity for every line on your schedule, with marked-up drawings that show where each one came from. We count; you price. Taken on as your tenders come up.
+
+Fixed quote in 4 business hoursMapped to your schedule of quantitiesOn time or 50% off ✓
+
+Send drawings — quote in 4 hrs
+See a sample
+
+SCOPEWhat we measure
+
+## Dirt, pipe and pavement
+
+EARTHWORKS
+
+### Stripping, cut and fill
+
+Topsoil strip, cut and fill from stripped ground to subgrade, reuse on site, import, export and truck loads. Swell and shrink factors are shown, so you can change them.
+
+UNDERGROUND
+
+### Storm, sanitary and water
+
+Every run by size, material and depth band. Manholes, catch basins, valves and hydrants counted. Trench excavation, bedding, backfill and spoil worked out from the profiles.
+
+ROADWORKS
+
+### Asphalt, gravel and curbs
+
+Areas by pavement structure, with asphalt and gravels converted to tonnes. Curb and gutter, sidewalks and line painting by length or area.
+
+GRADING
+
+### Pads, swales and site grading
+
+Building pads, yards, swales and slopes, with topsoil and seeding on the finished areas.
+
+REMOVALS
+
+### Demolition and site preparation
+
+Sawcuts, pavement and curb removals, clearing and erosion control, as drawn.
+
+YOUR FORM
+
+### Unit-price schedules
+
+Municipal and private tenders both. Quantities follow the order and units of the tender form, and addenda are applied line by line.
+
+SAMPLELot 7 shop and yard, 0.7 ha
+
+## See where the dirt is
+
+This is how a civil job comes back. Cut to subgrade on this site is 1,671 m³. We measured it three ways, by 3D surface, by grid and by average end area, and the three agree within 2.5%. The servicing plan turned up a pipe conflict, raised as a question before pricing instead of buried in the number.
+
+Cut and fill depth map, with volumes in every 10 m cell
+
+Every pipe run measured and tagged, every crossing checked
+
+Sample on a fictitious project. Select a sheet to enlarge it. Client drawings are never shared.
+
+TRAPSWhat changes the number
+
+## Subgrade, not finished grade
+
+A common shortcut measures to finished grade and forgets the asphalt, gravel and topsoil that sit below it. On the sample site that shortcut reads as a 1,256 m³ import job. Measured to subgrade, it is a 1,234 m³ export job. The trucking plan flips, and so does the price.
+
+That is the kind of mistake you catch by having done the work. Six years in civil construction sit behind these counts, along with advice to larger general contractors on how they take off and price earthworks.
+
+- Topsoil depthOne line in the geotechnical report can move hundreds of cubic metres. The depth we used is on the first page.
+
+- Native fillWe don't assume site cut is good for structural fill. If the report doesn't say, it goes on the questions list.
+
+- GroundwaterDeep inverts are flagged. Dewatering is never hidden inside a trench rate.
+
+- Pipe crossingsEvery crossing is checked for clearance, and the conflicts are listed for you to raise before the close.
+
+SETWhat you get back
+
+## A set you can check in minutes
+
+- Excel workbookEarthworks balance, surfaces, utilities by run and depth, and trench materials.
+
+- Marked-up drawingsColour-coded plans, the cut and fill map, and cross sections through the site.
+
+- Surface filesExisting and design surfaces in LandXML and DXF, when the drawings carry enough elevations to build them.
+
+- Questions listConflicts, gaps and assumptions, written so you can send them on.
+
+FAQCivil takeoff questions
+
+## Civil and earthworks takeoff FAQs
+
+**Q: How much does a civil takeoff cost?**
+
+Civil is quoted per tender, because a small servicing job and a subdivision are different amounts of work. Send the drawings and a fixed price comes back within 4 business hours. A 50% deposit starts the work and the balance is due on delivery.
+
+**Q: How fast can you turn it around?**
+
+It depends on the size of the set. The delivery date is on the quote, and if we miss it you pay half. Send it as soon as you have it, and tell us when the tender closes.
+
+**Q: Do you need CAD files?**
+
+No. PDF drawings are enough when they show existing and design elevations. If you have CAD or surface files, send them too, because they make the earthworks tighter.
+
+**Q: Can you price it with our rates?**
+
+Yes, if you want it. Send your equipment, labour and material rates and the workbook carries them through to a priced estimate. The rates stay yours. We don't sell pricing.
+
+**Q: Can we use you for every tender?**
+
+Yes, on demand. Send tenders one at a time as they come up, or ask us about a monthly arrangement if you bid steadily. You are not adding anyone to payroll.
+
+**Q: Is this an engineering or survey service?**
+
+No. We measure what the drawings and reports show. Design, geotechnical advice and layout stay with your engineer and surveyor.
+
+QUOTEStart here
+
+## Fixed takeoff quote in 4 business hours
+
+Three fields. Send the drawings, or email the set to info@sharpbid.ca. A fixed price and a guaranteed delivery date come back within 4 business hours. No meetings, no sales pitch, no spam.
+
+- ✉ info@sharpbid.ca
+
+- ☎ (604) 245-4344
+
+NEXTRelated
+
+### Related
+
+Landscape & site works takeoffs
+Concrete & formwork takeoffs
+Outsourced estimating by the month
+Takeoff pricing
+
+========================================================================
 SOURCE: https://sharpbid.ca/landscape-site-takeoffs
 TITLE: Landscape & Site Works Takeoffs | SharpBid
 ========================================================================
@@ -2355,7 +2498,7 @@ Yes. Send the tender pricing form with the drawings and the workbook gives a qua
 
 **Q: Do you include civil work?**
 
-Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately.
+Site concrete, curbs and surfacing on the landscape drawings are included. Underground services, storm and sanitary are civil scope and aren't part of a landscape takeoff unless quoted separately. See civil and earthworks takeoffs.
 
 **Q: Do you price the work?**
 
@@ -2706,12 +2849,12 @@ Framing
 
 ========================================================================
 SOURCE: https://sharpbid.ca/monthly-plans
-TITLE: Monthly Takeoff Plans for Subcontractors | SharpBid
+TITLE: Outsourced Estimating for Subcontractors | SharpBid
 ========================================================================
 
 # More bids out. Nobody added to payroll.
 
-SharpBid is an on-call estimating desk for Canadian subcontractors. Book a set number of takeoffs each month. We send back the quantities, you price the work.
+SharpBid is an outsourced estimating desk, on call for Canadian subcontractors. Book a set number of takeoffs each month. We send back the quantities, you price the work.
 
 Starter$1,500 a month
 Growth$2,500 a month
@@ -2783,7 +2926,7 @@ Finish plan, sheet A-501. Sample on a fictitious project.
 
 - Move to a plan if it earned itStart the month after, at the size that fits your tender calendar.
 
-50% deposit before work starts, balance on delivery. Same terms for single jobs and plans.
+Single jobs: 50% deposit before work starts, balance on delivery. Plans: each month is paid upfront, and starts the day payment lands.
 
 ## How many tenders do you price in a month?
 
@@ -4470,7 +4613,7 @@ Four cases, plainly:
 
 Not either-or. In-house capacity handles the routine work and everything requiring relationship and judgement; outsourced takeoffs absorb peaks, unfamiliar scopes and the bids that would otherwise be declined. The estimator stops being the bottleneck and starts being the person who decides what to bid and how to price it.
 
-That's also the honest case for a retainer over per-job work. Per-job suits occasional overflow. A retainer — ours start at $1,500 a month with included takeoffs and priority queue — suits a business that has decided to stop declining bids, because the capacity is there before the week gets bad rather than after.
+That's also the honest case for outsourced estimating by the month over per-job work. Per-job suits occasional overflow. A retainer — ours start at $1,500 a month with included takeoffs and priority queue — suits a business that has decided to stop declining bids, because the capacity is there before the week gets bad rather than after.
 
 ## How to test it without committing
 

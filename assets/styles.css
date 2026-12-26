@@ -1102,3 +1102,10 @@ html.js .form #link-field:not(.open), .form.no-upload .files { display: none; }
   .pricetable td:nth-child(2) a { display: inline-block; font-weight: 600; }
   .pricetable td:last-child { white-space: normal; min-width: 6.4em; }
 }
+
+/* marked-up sheets shown on a trade page */
+.sheet-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; align-items: start; }
+.sheet-figs figure { margin: 0; border: 1.5px solid var(--ink); background: #fff; }
+.sheet-figs img { display: block; width: 100%; height: auto; }
+.sheet-figs figcaption { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); background: var(--sheet); }
+.fig-note { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }

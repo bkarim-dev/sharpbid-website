@@ -25,7 +25,14 @@
   <link rel="apple-touch-icon" href="/logo192.png?v=4" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CHM6RB8YY1"></script>
   <script>
-    window['ga-disable-G-CHM6RB8YY1'] = !/(^|\.)sharpbid\.ca$/.test(location.hostname); /* previews and tests are not visits */
+    /* previews and tests are not visits, and neither are our own: open the site once with ?me=1 to stop counting a device, ?me=0 to count it again */
+    window['ga-disable-G-CHM6RB8YY1'] = (function () {
+      try {
+        var me = /[?&]me=([01])(&|$)/.exec(location.search);
+        if (me) localStorage.setItem('sb_me', me[1]);
+        return localStorage.getItem('sb_me') === '1';
+      } catch (e) { return false; }
+    })() || !/(^|\.)sharpbid\.ca$/.test(location.hostname);
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -163,7 +170,7 @@
 
       <h2>The arrangement most subs actually land on</h2>
       <p>Not either-or. In-house capacity handles the routine work and everything requiring relationship and judgement; outsourced takeoffs absorb peaks, unfamiliar scopes and the bids that would otherwise be declined. The estimator stops being the bottleneck and starts being the person who decides what to bid and how to price it.</p>
-      <p>That's also the honest case for a retainer over per-job work. Per-job suits occasional overflow. A retainer — ours start at $1,500 a month with included takeoffs and priority queue — suits a business that has decided to stop declining bids, because the capacity is there before the week gets bad rather than after.</p>
+      <p>That's also the honest case for <a href="/monthly-plans">outsourced estimating by the month</a> over per-job work. Per-job suits occasional overflow. A retainer — ours start at $1,500 a month with included takeoffs and priority queue — suits a business that has decided to stop declining bids, because the capacity is there before the week gets bad rather than after.</p>
 
       <h2>How to test it without committing</h2>
       <p>Send one job. Pick a real bid with a real deadline, not a test case — a test case tells you nothing about how someone performs under a clock. Then check the result line by line against the drawings, look at whether the assumptions page names the conflicts you'd have found yourself, and see whether it arrived on the date promised.</p>
@@ -201,6 +208,7 @@
         <li><a href="/concrete-formwork-takeoffs">Concrete &amp; formwork takeoffs</a></li>
         <li><a href="/framing-takeoffs">Framing takeoffs</a></li>
         <li><a href="/division-9-interiors-takeoffs">Division 9 interiors takeoffs</a></li>
+        <li><a href="/civil-earthworks-takeoffs">Civil &amp; earthworks takeoffs</a></li>
         <li><a href="/landscape-site-takeoffs">Landscape &amp; site takeoffs</a></li>
       </ul>
     </div>
