@@ -408,6 +408,8 @@
   /* ---------- sticky mobile action bar (all pages) ---------- */
   var bar = document.createElement("div");
   bar.className = "sticky-bar";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Get a quote");
   bar.innerHTML =
     '<a class="sb-email" href="mailto:info@sharpbid.ca?subject=Drawings%20for%20a%20fixed%20quote">✉ Email drawings</a>' +
     '<a class="sb-quote" href="' + (document.getElementById("quote") ? "#quote" : "/#quote") + '">Get a fixed quote</a>';
