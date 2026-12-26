@@ -26,6 +26,7 @@ No juniors, nothing farmed out. CCDC-fluent.
 - Concrete & formwork takeoffs, foundations through high-rise cast-in-place — https://sharpbid.ca/concrete-formwork-takeoffs
 - Wood-frame framing takeoffs, in two tiers — https://sharpbid.ca/framing-takeoffs
 - Division 9 interiors packages: steel stud framing, gypsum board, insulation, ACT and GWB ceilings, rated head-of-wall joints, backing — https://sharpbid.ca/division-9-interiors-takeoffs
+- Civil and earthworks takeoffs: cut and fill to subgrade, storm, sanitary and water, roadworks and grading, mapped to the tender schedule of quantities (quoted per tender) — https://sharpbid.ca/civil-earthworks-takeoffs
 - Landscape and site works takeoffs, mapped to the tender pricing form (from $500) — https://sharpbid.ca/landscape-site-takeoffs
 - Material-only takeoffs for GCs, subs and building supply dealers: net, waste and order quantities with references on every line — https://sharpbid.ca/material-takeoffs
 
@@ -96,11 +97,13 @@ Takeoffs are delivered in the units the client bids in — metric or imperial.
 - Bid leveling / scope-gap analysis: $600
 - Framing — full lumber breakdown: $1,500 (quoted per project)
 - Landscape & site works: $500
+- Civil & earthworks: quoted per tender
 - Division 9 interiors package (framing, board, insulation, ceilings): quoted per set
 - Change-order & claim quantity checks: $150/hr, 3-hour minimum
 - Minimum engagement: $450
 - Monthly plans: Starter $1,500 (2 takeoffs), Growth $2,500 (4), Partner $3,500 (6), month to month
-- Payment terms: 50% deposit to start, balance on delivery
+- Payment terms, single jobs: 50% deposit to start, balance on delivery
+- Payment terms, monthly plans: each month is paid upfront and starts the day payment lands
 
 ## Tools
 
@@ -125,6 +128,7 @@ Deliverables open anywhere — no special software needed at the client's end.
 - Misc metals takeoffs — https://sharpbid.ca/misc-metals-takeoffs
 - Concrete & formwork takeoffs — https://sharpbid.ca/concrete-formwork-takeoffs
 - Division 9 interiors takeoffs — https://sharpbid.ca/division-9-interiors-takeoffs
+- Civil & earthworks takeoffs — https://sharpbid.ca/civil-earthworks-takeoffs
 - Landscape & site works takeoffs — https://sharpbid.ca/landscape-site-takeoffs
 - Material-only takeoffs — https://sharpbid.ca/material-takeoffs
 - Takeoff services in Saskatchewan & Manitoba — https://sharpbid.ca/takeoff-services-prairies
@@ -139,7 +143,7 @@ Regions:
 Services and reference:
 
 - Takeoff pricing, full published schedule — https://sharpbid.ca/pricing
-- Monthly plans, 2 to 6 takeoffs a month — https://sharpbid.ca/monthly-plans
+- Outsourced estimating by the month, plans of 2 to 6 takeoffs — https://sharpbid.ca/monthly-plans
 - Bid leveling & scope-gap analysis — https://sharpbid.ca/bid-leveling
 - About SharpBid — https://sharpbid.ca/about
 - Bid traps: 12 scope gaps by trade — https://sharpbid.ca/bid-traps

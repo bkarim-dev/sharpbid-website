@@ -31,18 +31,22 @@
     track(isTel ? "phone_click" : "email_click", { link_location: linkLocation(a) });
   });
 
-  /* sample takeoff workbook — the downloadable lead magnet */
-  document.addEventListener("click", function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var a = t.closest('a[href$=".xlsx"], a[href^="/downloads/"][href$=".pdf"]');
-    if (!a) return;
-    var href = a.getAttribute("href") || "";
-    track("file_download", {
-      file_name: href.split("/").pop().split("?")[0],
-      method: "lead_magnet"
-    });
-  });
+  /* file_download and form_start are not sent from here: GA4's enhanced
+     measurement already sends both, and a second copy counts them twice */
+
+  /* ?me=1 and ?me=0 (read in the page head) switch this device out of the
+     visitor count and back in; say so, so it is clear that it worked */
+  var me = /[?&]me=([01])(&|$)/.exec(location.search);
+  if (me) {
+    var note = document.createElement("p");
+    note.id = "me-note";
+    note.setAttribute("role", "status");
+    note.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;z-index:999;margin:0 auto;max-width:34rem;padding:14px 18px;border-radius:6px;background:#14211b;color:#fff;font-size:16px;line-height:1.4";
+    note.textContent = me[1] === "1"
+      ? "Done. Visits from this browser are no longer counted."
+      : "Done. Visits from this browser are counted again.";
+    document.body.appendChild(note);
+  }
 
   /* ---------- mobile nav ---------- */
   var menuBtn = document.querySelector(".menu-btn");
@@ -338,12 +342,28 @@
   });
 
   /* where the lead came from: the page it was sent from, the page the visit
-     started on, and whether the visit began with a Google Ads click */
+     started on, whether the visit began with a Google Ads click, and the search
+     engine, assistant or site that sent the visitor */
+  function cameFrom() {
+    var tag = (/[?&]utm_source=([^&]+)/.exec(location.search) || [])[1] || "";
+    var host = "";
+    try { host = new URL(document.referrer).hostname; } catch (e) { /* no referrer */ }
+    if (host === location.hostname) host = "";
+    var from = (decodeURIComponent(tag) || host).toLowerCase().replace(/^www\./, "").slice(0, 60);
+    var known = [[/chatgpt|openai/, "ChatGPT"], [/perplexity/, "Perplexity"], [/claude\.ai/, "Claude"], [/gemini/, "Gemini"], [/copilot/, "Copilot"], [/(^|\.)google\./, "Google"], [/(^|\.)bing\./, "Bing"], [/duckduckgo/, "DuckDuckGo"], [/linkedin|lnkd/, "LinkedIn"]];
+    for (var i = 0; i < known.length; i++) if (known[i][0].test(from)) return known[i][1];
+    return from;
+  }
   var adSource = "";
+  var foundThrough = "";
   var landingPage = location.pathname;
   try {
     if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) sessionStorage.setItem("sb_ad", "Google Ads");
-    if (!sessionStorage.getItem("sb_landing")) sessionStorage.setItem("sb_landing", location.pathname);
+    if (!sessionStorage.getItem("sb_landing")) {
+      sessionStorage.setItem("sb_landing", location.pathname);
+      sessionStorage.setItem("sb_from", cameFrom());
+    }
+    foundThrough = sessionStorage.getItem("sb_from") || "";
     adSource = sessionStorage.getItem("sb_ad") || "";
     landingPage = sessionStorage.getItem("sb_landing") || location.pathname;
   } catch (e) { /* storage blocked — the lead still sends */ }
@@ -354,14 +374,6 @@
      is sent, sbFail explains a failure in place, sbDone fills in the receipt */
   var form = document.getElementById("quote-form");
   if (form) {
-    /* form_start: first interaction with the quote form, once per page view —
-       shows whether visitors try the form at all, separate from completed leads */
-    var formStarted = false;
-    form.addEventListener("focusin", function () {
-      if (formStarted) return;
-      formStarted = true;
-      track("form_start", { form_id: "quote-form", form_page: location.pathname });
-    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var btn = form.querySelector("button[type=submit]");
@@ -372,6 +384,7 @@
       data.sent_from_page = location.pathname;
       data.landing_page = landingPage;
       if (adSource) data.source = adSource;
+      data.found_us_through = adSource || foundThrough || "Typed the address or unknown";
       data._subject = "New SharpBid lead: " + (data.trade || "General") + (data.name ? " — " + data.name : "") + (adSource ? " (" + adSource + ")" : "");
       btn.disabled = true;
       btn.textContent = "Sending…";

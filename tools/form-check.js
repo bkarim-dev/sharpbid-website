@@ -242,16 +242,32 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
     await ctx.close();
   }
 
-  /* organic visit: no ads label */
+  /* organic visit: no ads label, and the lead says who sent it */
   {
     const ctx = await newContext(browser);
     const page = await ctx.newPage();
-    await page.goto(BASE + "/painting-takeoffs", { waitUntil: "load" });
+    await page.goto(BASE + "/painting-takeoffs?utm_source=chatgpt.com", { waitUntil: "load" });
     await page.fill("#q-email", "form-check@example.com");
     await page.click("#quote-form button[type=submit]");
     await page.waitForTimeout(600);
     const s = ctx.posts[0] || {};
     if (s.source || /Google Ads/.test(s._subject || "")) fail("organic", "organic lead labelled as ads: " + JSON.stringify(s));
+    if (s.found_us_through !== "ChatGPT") fail("organic", "found_us_through is '" + s.found_us_through + "', expected 'ChatGPT'");
+    await ctx.close();
+  }
+
+  /* ?me=1 takes this browser out of the visitor count, on later pages too, and ?me=0 puts it back */
+  {
+    const ctx = await newContext(browser);
+    const page = await ctx.newPage();
+    const state = () => page.evaluate(() => [localStorage.getItem("sb_me"), (document.getElementById("me-note") || {}).textContent || ""].join("|"));
+    await page.goto(BASE + "/?me=1", { waitUntil: "load" });
+    const on = await state();
+    await page.goto(BASE + "/pricing", { waitUntil: "load" });
+    const later = await state();
+    await page.goto(BASE + "/pricing?me=0", { waitUntil: "load" });
+    const off = await state();
+    if (!/^1\|.*no longer counted/.test(on) || !/^1\|$/.test(later) || !/^0\|.*counted again/.test(off)) fail("own visits", [on, later, off].join(" / "));
     await ctx.close();
   }
 

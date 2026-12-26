@@ -21,6 +21,7 @@ const PAGES = [
   "concrete-formwork-takeoffs",
   "framing-takeoffs",
   "division-9-interiors-takeoffs",
+  "civil-earthworks-takeoffs",
   "landscape-site-takeoffs",
   "material-takeoffs",
   "pricing",
