@@ -24,6 +24,7 @@ const PAGES = [
   "landscape-site-takeoffs",
   "material-takeoffs",
   "pricing",
+  "monthly-plans",
   "bid-leveling",
   "takeoff-services-british-columbia",
   "takeoff-services-alberta",
@@ -47,7 +48,7 @@ function decode(s) {
 function toText(html) {
   let body = (html.match(/<main[^>]*>([\s\S]*)<\/main>/i) || html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, html])[1];
   body = body
-    .replace(/<!-- #quote-form -->[\s\S]*?<!-- \/#quote-form -->/g, "") /* form fields are not page copy */
+    .replace(/<!-- #(quote|send)-form -->[\s\S]*?<!-- \/#\1-form -->/g, "") /* form fields are not page copy */
     .replace(/<nav[\s\S]*?<\/nav>/gi, "")
     .replace(/<footer[\s\S]*?<\/footer>/gi, "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")

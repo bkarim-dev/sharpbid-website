@@ -195,7 +195,8 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
 .btn-ink:hover { box-shadow: 3px 3px 0 var(--hilite); }
 .btn-block { width: 100%; justify-content: center; }
 
-.menu-btn { display: none; background: none; border: 1.5px solid var(--ink); padding: 8px 12px; font-family: var(--font-mono); font-size: 13px; }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--ink); padding: 8px 12px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; }
+.nav .nav-cta { display: none; } /* the homepage shows it on phones, beside the menu button */
 
 /* ---------- hero ---------- */
 .hero { padding: 84px 0 76px; overflow: hidden; }
@@ -1021,4 +1022,16 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 
 @media (max-width: 680px) {
   .guidegrid { grid-template-columns: 1fr; }
+}
+
+/* five links and a button need more room than a tablet held upright has */
+@media (min-width: 681px) and (max-width: 900px) {
+  .menu-btn { display: block; }
+  .nav-links {
+    position: absolute; top: 66px; left: 0; right: 0; display: none;
+    flex-direction: column; align-items: flex-start; gap: 16px; padding: 18px 24px 22px;
+    background: var(--sheet); border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links .btn { width: 100%; justify-content: center; }
 }

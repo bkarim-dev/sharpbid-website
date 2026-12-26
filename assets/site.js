@@ -288,7 +288,9 @@
     if (!moreToggle2 || !moreFields2) return;
     moreFields2.hidden = !open;
     moreToggle2.setAttribute("aria-expanded", open ? "true" : "false");
-    moreToggle2.textContent = open ? "－ Hide details" : "＋ Add details (name, phone, deadline)";
+    moreToggle2.textContent = open
+      ? moreToggle2.getAttribute("data-open") || "－ Hide details"
+      : moreToggle2.getAttribute("data-closed") || "＋ Add details (name, phone, deadline)";
   }
   if (moreToggle2 && moreFields2) {
     moreToggle2.addEventListener("click", function () { setMore(moreFields2.hidden); });
@@ -347,6 +349,9 @@
   } catch (e) { /* storage blocked — the lead still sends */ }
 
   /* ---------- quote form → Formspree (existing endpoint preserved) ---------- */
+  /* forms with an upload box (assets/upload.js) add three hooks to the form:
+     sbPrepare uploads the drawings and adds their links to the lead before it
+     is sent, sbFail explains a failure in place, sbDone fills in the receipt */
   var form = document.getElementById("quote-form");
   if (form) {
     /* form_start: first interaction with the quote form, once per page view —
@@ -360,6 +365,8 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var btn = form.querySelector("button[type=submit]");
+      if (btn.disabled) return;
+      var btnText = btn.textContent;
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       data.sent_from_page = location.pathname;
@@ -368,11 +375,14 @@
       data._subject = "New SharpBid lead: " + (data.trade || "General") + (data.name ? " — " + data.name : "") + (adSource ? " (" + adSource + ")" : "");
       btn.disabled = true;
       btn.textContent = "Sending…";
-      fetch("https://formspree.io/f/mpqoylwk", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      })
+      (form.sbPrepare ? form.sbPrepare(data) : Promise.resolve())
+        .then(function () {
+          return fetch("https://formspree.io/f/mpqoylwk", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(data),
+          });
+        })
         .then(function (res) {
           if (!res.ok) throw new Error("send failed");
           track("generate_lead", {
@@ -384,10 +394,12 @@
           form.style.display = "none";
           var ok = document.querySelector(".form-ok");
           if (ok) ok.style.display = "block";
+          if (form.sbDone) form.sbDone(data);
         })
-        .catch(function () {
+        .catch(function (why) {
           btn.disabled = false;
-          btn.textContent = "Get my fixed quote";
+          btn.textContent = btnText;
+          if (form.sbFail) return form.sbFail(why);
           alert("Something went wrong. Email your drawings link to info@sharpbid.ca and we'll quote from there.");
         });
     });

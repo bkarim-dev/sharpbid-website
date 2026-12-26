@@ -99,7 +99,8 @@ Takeoffs are delivered in the units the client bids in — metric or imperial.
 - Division 9 interiors package (framing, board, insulation, ceilings): quoted per set
 - Change-order & claim quantity checks: $150/hr, 3-hour minimum
 - Minimum engagement: $450
-- Retainers: from $1,500/month
+- Monthly plans: Starter $1,500 (2 takeoffs), Growth $2,500 (4), Partner $3,500 (6), month to month
+- Payment terms: 50% deposit to start, balance on delivery
 
 ## Tools
 
@@ -138,6 +139,7 @@ Regions:
 Services and reference:
 
 - Takeoff pricing, full published schedule — https://sharpbid.ca/pricing
+- Monthly plans, 2 to 6 takeoffs a month — https://sharpbid.ca/monthly-plans
 - Bid leveling & scope-gap analysis — https://sharpbid.ca/bid-leveling
 - About SharpBid — https://sharpbid.ca/about
 - Bid traps: 12 scope gaps by trade — https://sharpbid.ca/bid-traps
