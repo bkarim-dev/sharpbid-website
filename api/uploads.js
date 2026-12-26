@@ -24,7 +24,7 @@ function newRef() {
 
 function safeName(name) {
   const dot = name.lastIndexOf(".");
-  const clean = (s) => s.normalize("NFKD").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/-{2,}/g, "-").replace(/^[-.]+|[-.]+$/g, "");
+  const clean = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/-{2,}/g, "-").replace(/^[-.]+|[-.]+$/g, "");
   return (clean(name.slice(0, dot)).slice(0, 100) || "drawing") + "." + clean(name.slice(dot + 1)).toLowerCase();
 }
 

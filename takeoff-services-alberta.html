@@ -20,18 +20,19 @@
   <meta property="og:locale" content="en_CA" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sharpbid.ca/assets/og-sharpbid.png" />
+  <meta name="theme-color" content="#FAFBF9" />
   <link rel="icon" href="/favicon.ico?v=4" />
   <link rel="apple-touch-icon" href="/logo192.png?v=4" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CHM6RB8YY1"></script>
   <script>
+    window['ga-disable-G-CHM6RB8YY1'] = !/(^|\.)sharpbid\.ca$/.test(location.hostname); /* previews and tests are not visits */
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-CHM6RB8YY1');
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/styles.css" />
 <!-- /#head-common -->
   <script type="application/ld+json">
@@ -293,7 +294,7 @@
     <div>
       <div class="sheet-strip"><span class="no">QUOTE</span><span>Start here</span><span class="dim"></span></div>
       <h2 class="rev-up">Fixed takeoff quote<br />in 4 business hours</h2>
-      <p class="lede rev-up" style="margin-top:18px;">Three fields. Send the drawings link — a fixed price and a guaranteed delivery date come back. We work Pacific time and deliver to your deadline. No meetings, no sales pitch, no spam.</p>
+      <p class="lede rev-up" style="margin-top:18px;">Three fields. Send the drawings — a fixed price and a guaranteed delivery date come back. We work Pacific time and deliver to your deadline. No meetings, no sales pitch, no spam.</p>
       <ul class="contact-lines rev-up">
         <li>✉ <a href="mailto:info@sharpbid.ca">info@sharpbid.ca</a></li>
         <li>☎ <a href="tel:+16042454344">(604) 245-4344</a></li>
@@ -301,7 +302,7 @@
     </div>
     <div>
 <!-- #quote-form -->
-      <form class="form rev-up" id="quote-form">
+      <form class="form rev-up" id="quote-form" data-upload action="https://formspree.io/f/mpqoylwk" method="POST">
         <div class="f-field">
           <label for="q-trade">Your trade *</label>
           <select id="q-trade" name="trade" required>
@@ -323,7 +324,17 @@
             <option>GC / developer</option>
           </select>
         </div>
-        <div class="f-field"><label for="q-drawings">Drawings link (Dropbox / Drive / plan room)</label><input id="q-drawings" name="drawings_link" type="text" inputmode="url" autocomplete="off" placeholder="Paste a Dropbox, Drive or plan room link" /></div>
+        <div class="f-field files" id="files">
+          <span class="label" id="files-label">Drawings</span>
+          <label class="drop" for="q-files">
+            <input id="q-files" type="file" multiple aria-labelledby="files-label files-cta" aria-describedby="files-hint" accept=".pdf,.zip,.7z,.rar,.dwg,.dxf,.dwf,.dwfx,.rvt,.ifc,.skp,.png,.jpg,.jpeg,.heic,.webp,.tif,.tiff,.xls,.xlsx,.csv,.doc,.docx,.xml,.txt" />
+            <span class="drop-cta" id="files-cta"><span class="drop-wide">Drop files here or </span><u>choose files</u></span>
+            <span class="drop-hint" id="files-hint">PDF, ZIP, DWG or photos, up to 500&nbsp;MB each</span>
+          </label>
+          <ul class="filelist" id="file-list" aria-label="Files to send"></ul>
+          <button type="button" class="textlink" id="linkToggle" aria-expanded="false" aria-controls="link-field">Paste a link instead</button>
+        </div>
+        <div class="f-field" id="link-field"><label for="q-drawings">Link to the drawings</label><input id="q-drawings" name="drawings_link" type="text" inputmode="url" autocomplete="off" placeholder="Dropbox, Drive or plan room" /></div>
         <div class="f-field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email" /></div>
 
         <button type="button" class="more-toggle" id="moreToggle" aria-expanded="false" aria-controls="more-fields">＋ Add details (name, phone, deadline)</button>
@@ -339,13 +350,20 @@
           <div class="f-field"><label for="q-details">Scope notes</label><textarea id="q-details" name="details" placeholder="e.g. Level 2–4 flooring package, addendum 2 issued, need it by Tuesday"></textarea></div>
         </div>
 
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="send-error" id="send-error" role="alert" hidden></div>
         <button class="btn btn-ink btn-block" type="submit">Get my fixed quote</button>
         <p class="fine">Confidential. No spam. Response within 4 business hours.</p>
       </form>
-      <div class="form-ok" data-nosnippet>
-        <span class="bigtick">✓</span>
-        <h3>Received.</h3>
-        <p style="color:var(--ink-soft);margin-top:8px;">Your fixed quote is on its way — within 4 business hours.<br />More drawings or addenda? Email <a href="mailto:info@sharpbid.ca">info@sharpbid.ca</a>.</p>
+      <div class="form-ok received" id="received" data-nosnippet>
+        <span class="bigtick" aria-hidden="true">✓</span>
+        <h3 tabindex="-1" id="received-title">Received.</h3>
+        <p class="ref" id="received-ref" hidden>Reference <strong></strong></p>
+        <ul class="filelist" id="received-files" aria-label="Files received"></ul>
+        <p class="warn" id="received-warn" hidden></p>
+        <p id="received-next">A fixed price and a delivery date will reach <span id="received-email">your inbox</span> within 4 business hours.</p>
+        <p>If you accept, a 50% deposit starts the work and the balance is due on delivery.</p>
+        <p>More drawings or an addendum? Email <a id="received-mail" href="mailto:info@sharpbid.ca">info@sharpbid.ca</a>.</p>
       </div>
 <!-- /#quote-form -->
     </div>
@@ -440,5 +458,6 @@
 <!-- /#footer -->
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/upload.js" defer></script>
 </body>
 </html>

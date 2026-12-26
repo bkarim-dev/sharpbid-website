@@ -4,6 +4,12 @@
    Type: Big Shoulders (display) · IBM Plex Sans (body) · IBM Plex Mono (data)
    ============================================================ */
 
+/* fonts are served from this site: no third-party request, and text shows sooner on a phone */
+@font-face { font-family: "Big Shoulders"; font-weight: 700 800; font-display: swap; src: url(/assets/fonts/big-shoulders.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/plex-sans.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(/assets/fonts/plex-mono-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(/assets/fonts/plex-mono-500.woff2) format("woff2"); }
+
 :root {
   --sheet: #FAFBF9;        /* sheet white (cool) */
   --paper: #F0F3EE;        /* drafting paper */
@@ -259,7 +265,7 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
 .poly.p2 { animation-delay: 0.55s; }
 .poly.p3 { animation-delay: 1.05s; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-.dimtxt { font-family: var(--font-mono); font-size: 11px; fill: var(--ink); opacity: 0; animation: rise 0.5s ease forwards; }
+.dimtxt { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); opacity: 0; animation: rise 0.5s ease forwards; }
 .dimtxt.d1 { animation-delay: 1.0s; }
 .dimtxt.d2 { animation-delay: 1.5s; }
 .dimtxt.d3 { animation-delay: 2.0s; }
@@ -313,7 +319,7 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
 .trade-card:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--tc); }
 .trade-card .code {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: var(--ink-soft);
   text-transform: uppercase;
@@ -421,7 +427,7 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
   position: absolute;
   top: -13px; left: 20px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   background: var(--ink);
@@ -447,7 +453,7 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
 
 /* ---------- engagements ---------- */
 .eng { border: 1.5px solid var(--ink); background: var(--sheet); padding: 24px; }
-.eng .code { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; display: inline-block; padding: 3px 9px; margin-bottom: 14px; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-left-width: 8px; }
+.eng .code { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; display: inline-block; padding: 3px 9px; margin-bottom: 14px; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-left-width: 8px; }
 .eng h3 { margin-bottom: 10px; }
 .eng p { font-size: 14.5px; color: var(--ink-soft); }
 
@@ -488,7 +494,7 @@ section.alt { background: var(--paper); border-top: 1px solid var(--line); borde
 label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -497,7 +503,7 @@ label {
 input, select, textarea {
   width: 100%;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--ink);
@@ -527,7 +533,7 @@ footer { border-top: 1.5px solid var(--ink); background: var(--sheet); }
 .tblock > div:last-child { border-right: 0; padding-right: 0; }
 .tblock h3.foot-h {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -680,7 +686,7 @@ html.js .rev-up.in { opacity: 1; transform: none; }
 .tile.t-dl .btn { align-self: flex-start; border-color: var(--hilite); }
 .tile.t-dl .tile-dl-alt { font-size: 13.5px; margin-top: 4px; }
 .tile.t-dl .tile-dl-alt a { color: var(--hilite); text-decoration: underline; text-underline-offset: 3px; }
-.tile-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.tile-tag { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
 .tile-note { font-size: 13px; color: var(--ink-soft); margin-top: auto; }
 .tile-list { list-style: none; display: grid; gap: 9px; font-size: 14.5px; }
 .tile-list li { padding-left: 20px; position: relative; }
@@ -688,7 +694,7 @@ html.js .rev-up.in { opacity: 1; transform: none; }
 .mocktab { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .mocktab th { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; background: var(--ink); color: var(--sheet); padding: 7px 8px; text-align: left; font-weight: 500; }
 .mocktab td { padding: 8px; border: 1px solid var(--line); }
-.mocktab td.yel, .mocktab th.yel { background: var(--hilite-soft); font-family: var(--font-mono); font-size: 11px; color: var(--hilite-ink); }
+.mocktab td.yel, .mocktab th.yel { background: var(--hilite-soft); font-family: var(--font-mono); font-size: 12px; color: var(--hilite-ink); }
 .mocktab th.yel { background: var(--hilite); color: var(--ink); }
 
 /* scope check calculator */
@@ -702,7 +708,7 @@ input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; h
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; background: var(--hilite); border: 2px solid var(--ink); cursor: pointer; }
 input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: var(--hilite); border: 2px solid var(--ink); border-radius: 0; cursor: pointer; }
 .calc-out { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-end; margin-top: 26px; }
-.calc-lab { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+.calc-lab { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
 .calc-price { font-size: clamp(38px, 5vw, 56px); font-weight: 600; line-height: 1; }
 .calc-days { font-size: clamp(20px, 2.6vw, 26px); font-weight: 500; line-height: 1.3; }
 .calc-out .btn { margin-left: auto; }
@@ -845,7 +851,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 .region-card:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--hilite); }
 .region-card .code {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -909,7 +915,9 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 }
 @media (max-width: 680px) {
   .hero-h1 { font-size: 12px; letter-spacing: 0.12em; }
-  .crumbs ol { font-size: 11px; }
+  .crumbs ol { gap: 4px 8px; padding-top: 6px; padding-bottom: 6px; }
+  .crumbs ol { letter-spacing: 0.04em; }
+  .crumbs a { padding: 6px 0; }
 }
 
 /* the sample workbook table scrolls inside its tile on small screens.
@@ -929,7 +937,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 .method .tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   background: var(--hilite);
@@ -943,7 +951,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 /* count list: the unit an item is measured in */
 .countlist .u {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
   border: 1px solid var(--line);
@@ -980,8 +988,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 .guidecard:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--ink); }
-.guidecard .code { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 8px; }
-.guidecard h3 { margin-bottom: 10px; }
+.guidecard .code { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 8px; }
+.guidecard h2 { margin-bottom: 10px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; }
 .guidecard p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 14px; }
 .guidecard .go { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
 .guidecard .go::after { content: " →"; }
@@ -997,7 +1005,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 .prose a { border-bottom: 2px solid var(--hilite); text-decoration: none; }
 .prose .lead { font-size: 17.5px; border-left: 4px solid var(--hilite); padding: 4px 0 4px 16px; margin-bottom: 26px; }
 .prose table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--ink); background: var(--sheet); font-size: 14.5px; margin-bottom: 20px; }
-.prose th { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; background: var(--ink); color: var(--sheet); padding: 10px 14px; font-weight: 500; }
+.prose th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; background: var(--ink); color: var(--sheet); padding: 10px 14px; font-weight: 500; }
 .prose td { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; }
 .article-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-soft); margin-bottom: 30px; }
 
@@ -1012,7 +1020,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 
 /* bid traps */
 .trapgroup { border: 1.5px solid var(--ink); background: var(--sheet); border-left-width: 8px; padding: 26px 26px 20px; margin-bottom: 22px; }
-.trapgroup > .code { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 6px; }
+.trapgroup > .code { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 6px; }
 .trapgroup h2 { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 8px; }
 .trapgroup > p.tg-link { font-size: 14px; margin-bottom: 20px; }
 .trapgroup h3 { font-size: clamp(17px, 1.9vw, 20px); margin: 22px 0 8px; }
@@ -1034,4 +1042,63 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
   }
   .nav-links.open { display: flex; }
   .nav-links .btn { width: 100%; justify-content: center; }
+}
+
+/* ============================================================
+   V5.1: the upload box on the trade, region, service and pricing
+   pages, in this page style (the homepage has its own in v5.css)
+   ============================================================ */
+.form .files { margin-bottom: 14px; }
+.form .label { display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.form .drop {
+  position: relative; display: block; margin: 0; padding: 20px 14px; text-align: center; cursor: pointer;
+  font-family: var(--font-body); font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink);
+  background: var(--sheet); border: 1.5px dashed var(--ink); border-radius: var(--radius);
+}
+.form .drop:hover, .form .drop.over { background: rgba(255, 216, 77, 0.18); }
+.form .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.form .drop:focus-within { outline: 3px solid var(--hilite); outline-offset: 2px; }
+.form .drop-cta { display: block; font-size: 17px; font-weight: 600; }
+.form .drop-cta u { text-decoration-thickness: 2px; text-decoration-color: var(--hilite); text-underline-offset: 4px; }
+.form .drop-hint { display: block; margin-top: 3px; font-size: 14px; color: var(--ink-soft); text-wrap: balance; }
+@media (hover: none) { .form .drop-wide { display: none; } .form .drop-cta u { display: inline-block; } .form .drop-cta u::first-letter { text-transform: uppercase; } }
+.form .textlink, .form .filelist button {
+  min-height: 44px; padding: 0; font-family: var(--font-body); font-size: 15px; color: var(--ink);
+  background: none; border: 0; text-decoration: underline; text-underline-offset: 4px;
+}
+.form .filelist button { min-width: 44px; }
+.form .filelist, .received .filelist { list-style: none; }
+.form .filelist li, .received .filelist li {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 12px;
+  min-height: 48px; border-bottom: 1px solid var(--line); font-size: 15px; text-align: left;
+}
+.filelist .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filelist .fstate { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.filelist .bad { color: #9A2219; font-weight: 500; }
+.form .bar { position: absolute; left: 0; bottom: -2px; height: 3px; width: 0; background: var(--ink); transition: width 0.2s linear; }
+.form .send-error { margin: 0 0 14px; padding: 12px 14px; font-size: 15px; border: 2px solid #9A2219; }
+.form .send-error .textlink { text-align: left; line-height: 1.4; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; padding: 0; }
+.received { scroll-margin-top: 104px; } /* keeps "Received." clear of the top bar */
+.received .filelist:empty { display: none; }
+.received .filelist { margin: 14px 0; }
+.received p { margin-top: 12px; color: var(--ink-soft); }
+.received h3:focus { outline: none; }
+.received .ref strong { padding: 1px 8px; font-family: var(--font-mono); font-weight: 500; color: var(--ink); background: var(--hilite); }
+.received .warn { padding: 12px 14px; color: var(--ink); border: 2px solid var(--ink); }
+/* no script, or no storage: a link or an email is the way in */
+html:not(.js) .form .files, html:not(.js) .form .more-toggle { display: none; }
+html:not(.js) .form .more-fields { display: block; }
+html.js .form #link-field:not(.open), .form.no-upload .files { display: none; }
+
+/* phones: links with room for a thumb, and the price list inside the screen */
+@media (max-width: 680px) {
+  .tblock ul { gap: 2px; }
+  .tblock ul a { display: inline-block; padding: 5px 0; }
+  .contact-lines { gap: 4px; }
+  .contact-lines li { padding: 6px 0; }
+  .pricetable th:first-child, .pricetable td:first-child { display: none; }
+  .pricetable th, .pricetable td { padding-left: 14px; padding-right: 14px; }
+  .pricetable td:nth-child(2) a { display: inline-block; font-weight: 600; }
+  .pricetable td:last-child { white-space: normal; min-width: 6.4em; }
 }

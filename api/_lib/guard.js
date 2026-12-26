@@ -7,9 +7,10 @@ function secret() {
   return process.env.R2_SECRET_ACCESS_KEY || process.env.RESEND_API_KEY || "";
 }
 
-/* purpose keeps a file link from ever being accepted as a receipt token */
+/* purpose keeps a file link from ever being accepted as a receipt token.
+   Hex, because mail apps drop a trailing - or _ when they make a link. */
 function sign(purpose, text) {
-  return crypto.createHmac("sha256", secret()).update(purpose + "\n" + text).digest("base64url").slice(0, 32);
+  return crypto.createHmac("sha256", secret()).update(purpose + "\n" + text).digest("hex").slice(0, 40);
 }
 
 function verify(purpose, text, given) {

@@ -24,9 +24,9 @@ const PAGES = fs.readdirSync(ROOT)
   .map((p) => {
     const tag = (p.html.match(/<section id="quote"[^>]*>/) || [""])[0];
     const want = (tag.match(/data-trade="([^"]*)"/) || [, ""])[1];
-    /* pages with the upload box show errors in place and have no hero button
-       (the box itself is covered by upload-check.js) */
-    return { url: p.file === "index.html" ? "/" : "/" + p.file.replace(/\.html$/, ""), trade: decode(want), upload: p.html.includes("data-upload") };
+    /* pages with the upload box show errors in place (the box itself is covered
+       by upload-check.js); the homepage and the plans page have no hero button */
+    return { url: p.file === "index.html" ? "/" : "/" + p.file.replace(/\.html$/, ""), trade: decode(want), upload: p.html.includes("data-upload"), hero: /<a class="btn btn-ink[^>]*href="\/?#quote"/.test(p.html) };
   });
 
 function serve() {
@@ -50,6 +50,20 @@ const problems = [];
 const rows = [];
 function fail(url, msg) { problems.push(url + ": " + msg); }
 
+/* a long page can take over a second to scroll smoothly, so wait until it stops */
+async function settled(page) {
+  await page.waitForTimeout(150);
+  await page.evaluate(() => new Promise((done) => {
+    let last = -1, same = 0;
+    const tick = () => {
+      same = window.scrollY === last ? same + 1 : 0;
+      last = window.scrollY;
+      same >= 8 ? done() : setTimeout(tick, 30);
+    };
+    tick();
+  }));
+}
+
 async function newContext(browser, opts) {
   const ctx = await browser.newContext(opts || {});
   ctx.posts = [];
@@ -70,7 +84,7 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
   const BASE = GIVEN || "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
 
-  for (const { url, trade, upload } of PAGES) {
+  for (const { url, trade, upload, hero } of PAGES) {
     const row = { url, preselect: "", links: "", scroll: "", submit: "", fail: "", mobile: "", nojs: "" };
     const ctx = await newContext(browser);
     const page = await ctx.newPage();
@@ -98,10 +112,10 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
     if (sel !== trade) fail(url, "trade preselect is '" + sel + "', expected '" + trade + "'");
 
     /* primary CTA scrolls on-page, no page load */
-    if (!upload) {
+    if (hero) {
       const cta = page.locator("main a.btn-ink[href='#quote']").first();
       await cta.click();
-      await page.waitForTimeout(1200);
+      await settled(page);
       const inView = await page.evaluate(() => {
         const r = document.getElementById("quote-form").getBoundingClientRect();
         return r.top < window.innerHeight && r.bottom > 0;
@@ -169,15 +183,18 @@ const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((a) 
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       bar: (document.querySelector(".sticky-bar .sb-quote") || {}).getAttribute ? document.querySelector(".sticky-bar .sb-quote").getAttribute("href") : null,
     }));
-    if (!upload) {
+    if (hero) {
       /* tapping the hero button lands on the form fields, not the heading above them */
-      await m.locator("main a.btn-ink[href='#quote']").first().tap();
-      await m.waitForTimeout(1200);
+      const heroBtn = m.locator("main a.btn-ink[href='#quote']").first();
+      await heroBtn.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" })); /* clear of the bar at the bottom */
+      await heroBtn.tap();
+      await settled(m);
       const top = await m.evaluate(() => Math.round(document.getElementById("quote-form").getBoundingClientRect().top));
       if (top < 0 || top > 160) fail(url, "mobile: form top at " + top + "px after tapping the hero button");
     }
     await m.evaluate(() => document.getElementById("quote").scrollIntoView());
-    await m.waitForTimeout(700);
+    await settled(m);
+    await m.waitForTimeout(350); /* the bar slides away */
     const barOff = await m.evaluate(() => { const b = document.querySelector(".sticky-bar"); return b.classList.contains("off") || getComputedStyle(b).display === "none"; }); /* the homepage has a quote button in its top bar instead */
     row.mobile = mob.overflow <= 0 && mob.bar === "#quote" && barOff ? "ok" : "NO";
     if (mob.overflow > 0) fail(url, mob.overflow + "px sideways scroll at 375px");

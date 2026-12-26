@@ -75,6 +75,25 @@ for (const name of fs.readdirSync(ROOT)) {
   fs.copyFileSync(full, path.join(OUT, name));
 }
 
+/* Stamp every stylesheet and script a page loads with a hash of its content.
+   Browsers can then keep the files for a year (see vercel.json) and still get
+   the new ones the moment a page asks for a different stamp. */
+const crypto = require("crypto");
+const stamps = {};
+function stamp(url) {
+  if (!(url in stamps)) {
+    const file = path.join(OUT, url);
+    stamps[url] = fs.existsSync(file) ? url + "?v=" + crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 10) : url;
+  }
+  return stamps[url];
+}
+for (const rel of collectHtml(ROOT, "", [])) {
+  const file = path.join(OUT, rel);
+  const html = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(file, html.replace(/(["'])(\/assets\/[^"'?\s]+\.(?:css|js))\1/g, (m, q, url) => q + stamp(url) + q));
+}
+console.log("build: " + Object.keys(stamps).length + " stylesheet(s) and script(s) stamped");
+
 /* verify: every <loc> in sitemap.xml resolves to a file in build/ */
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 const missing = [];

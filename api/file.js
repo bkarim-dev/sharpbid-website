@@ -13,7 +13,9 @@ module.exports = function handler(req, res) {
   const cfg = config();
   const key = String((req.query && req.query.k) || "");
   if (!cfg) return res.status(503).send("File storage is not connected.");
-  if (!verify("file", key, req.query && req.query.s)) return res.status(404).send("This link is not valid.");
+  /* the plain-text copy of the email shows & as &amp; */
+  const mark = req.query && (req.query.s || req.query["amp;s"]);
+  if (!verify("file", key, mark)) return res.status(404).send("This link is not valid.");
   const name = key.split("/").pop().replace(/^\d\d-/, "");
   res.setHeader("Location", presign(cfg, "GET", key, {
     expires: 900,

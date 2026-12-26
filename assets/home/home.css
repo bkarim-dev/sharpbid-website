@@ -1,8 +1,4 @@
 /* Homepage: one drawing, one building, one count. Loaded after styles.css and v5.css. */
-@font-face { font-family: "Big Shoulders"; font-weight: 700 800; font-display: swap; src: url(/assets/fonts/big-shoulders-800.woff2) format("woff2"); }
-@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/plex-sans.woff2) format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(/assets/fonts/plex-mono-400.woff2) format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(/assets/fonts/plex-mono-500.woff2) format("woff2"); }
 
 .combo { background: #EDF0EB; color-scheme: light; overflow-x: clip; }
 .combo .nav, .combo .nav.scrolled { background: #EDF0EB; border-bottom: 0; }

@@ -18,6 +18,7 @@
   var linkToggle = $("linkToggle"), linkField = $("link-field");
   var items = [];          /* { file, row, state, link } */
   var ticket = null;       /* the reference and receipt from the server */
+  var sendLabel = button.textContent;
   var skipMissing = false; /* visitor chose to send without the files that failed */
   var busy = false;
 
@@ -236,7 +237,7 @@
     lock(false);
     if (why && why.upload) {
       showError(
-        (why.missing === why.all ? "The upload did not go through." : why.missing + " of " + why.all + " files did not go through.") + " Check your connection and press Send drawings to try again.",
+        (why.missing === why.all ? "The upload did not go through." : why.missing + " of " + why.all + " files did not go through.") + " Check your connection and press " + sendLabel + " to try again.",
         "Send my request now and email the files",
         function () { skipMissing = true; form.requestSubmit ? form.requestSubmit() : button.click(); }
       );
